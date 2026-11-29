@@ -52,6 +52,14 @@ AVAILABLE_DENSITIES = [
     ("xcompact", "Extra compact"),
 ]
 
+# (id, label). id is ook de data-line-spacing-waarde die app.css afvangt (--line-height/--para-gap).
+AVAILABLE_LINE_SPACINGS = [
+    ("minimal", "Minimaal"),
+    ("compact", "Compact"),
+    ("normal", "Normaal"),
+    ("relaxed", "Ruim"),
+]
+
 # (id, label). id is ook de data-background-waarde die app.css afvangt om de
 # juiste afbeelding uit app/static/images/backgrounds/ te tonen.
 AVAILABLE_BACKGROUNDS = [
@@ -96,6 +104,7 @@ def set_appearance(
     font_family: str = Form(...),
     font_size: int = Form(...),
     density: str = Form(...),
+    line_spacing: str = Form("minimal"),
     background: str = Form("none"),
     background_opacity: int = Form(30),
     redirect_to: str = Form("/account"),
@@ -108,6 +117,8 @@ def set_appearance(
         user.font_size = font_size
     if density in {density_id for density_id, _ in AVAILABLE_DENSITIES}:
         user.density = density
+    if line_spacing in {spacing_id for spacing_id, _ in AVAILABLE_LINE_SPACINGS}:
+        user.line_spacing = line_spacing
     if background in AVAILABLE_BACKGROUND_IDS:
         user.background = background
     if MIN_BACKGROUND_OPACITY <= background_opacity <= MAX_BACKGROUND_OPACITY:

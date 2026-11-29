@@ -71,6 +71,14 @@
     </select>
   </div>
   <div class="field">
+    <label for="line_spacing">Regelafstand (notities, kanban, taken, editor)</label>
+    <select id="line_spacing" name="line_spacing">
+      {% for spacing_id, label in available_line_spacings %}
+      <option value="{{ spacing_id }}" {{ "selected" if (user.line_spacing or "minimal") == spacing_id }}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="field">
     <label for="background">Achtergrond</label>
     <select id="background" name="background">
       {% for bg_id, label in available_backgrounds %}

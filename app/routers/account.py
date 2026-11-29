@@ -23,6 +23,7 @@ from app.routers.settings import (
     AVAILABLE_DENSITIES,
     AVAILABLE_FONT_SIZES,
     AVAILABLE_FONTS,
+    AVAILABLE_LINE_SPACINGS,
     AVAILABLE_THEMES,
 )
 from app.services import backup as backup_service
@@ -57,6 +58,7 @@ def _appearance_context() -> dict:
         "available_font_sizes": AVAILABLE_FONT_SIZES,
         "available_densities": AVAILABLE_DENSITIES,
         "available_themes": AVAILABLE_THEMES,
+        "available_line_spacings": AVAILABLE_LINE_SPACINGS,
         "available_backgrounds": AVAILABLE_BACKGROUNDS,
         "nav_modules": NAV_MODULES,
     }

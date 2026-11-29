@@ -260,3 +260,25 @@ def test_theme_picker_lives_in_settings_not_in_nav(logged_in_client):
     account = logged_in_client.get("/account").text
     assert "theme-switcher" in account
     assert 'name="theme" value="nord"' in account
+
+
+def test_line_spacing_setting(logged_in_client):
+    form = logged_in_client.get("/account").text
+    assert 'name="line_spacing"' in form
+    assert 'data-line-spacing="minimal"' in logged_in_client.get("/tasks").text
+
+    logged_in_client.post(
+        "/settings/appearance",
+        data={"font_family": "system", "font_size": 14, "density": "comfortable", "line_spacing": "relaxed"},
+    )
+    assert 'data-line-spacing="relaxed"' in logged_in_client.get("/tasks").text
+
+    logged_in_client.post(
+        "/settings/appearance",
+        data={"font_family": "system", "font_size": 14, "density": "comfortable", "line_spacing": "bogus"},
+    )
+    assert 'data-line-spacing="relaxed"' in logged_in_client.get("/tasks").text
+    logged_in_client.post(
+        "/settings/appearance",
+        data={"font_family": "system", "font_size": 14, "density": "comfortable", "line_spacing": "minimal"},
+    )

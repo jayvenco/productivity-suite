@@ -124,8 +124,9 @@ Gebouwd:
   "Afgevinkte taken", los van de openstaande taken.
   De themakleuren staan niet meer in het navigatiemenu maar bij Settings → Weergave → Thema.
   Preview-kaarten (notities, mindmaps, snippets) zijn compact: kleine, niet-vette titel en kleinere previewtekst.
-  Regelafstand is minimaal (regelhoogte 1,2, nauwelijks ruimte tussen alinea's/regels) in notities,
-  kanban-kaarten, taken, de editor en het scratchpad.
+  **Regelafstand** (Settings → Weergave: Minimaal/Compact/Normaal/Ruim; standaard Minimaal =
+  regelhoogte 1,2 en nauwelijks ruimte tussen alinea's) geldt voor notities, kanban-kaarten, taken,
+  de editor en het scratchpad (`data-line-spacing`, CSS-variabelen `--line-height`/`--para-gap`).
   Tags hebben een 50% transparante vulling.
   Geselecteerde/afgevinkte rondjes (selectievakjes, taken, checklists) knipperen lichtgroen.
   Op mobiel (≤768px) toont het takenoverzicht automatisch compact: alleen de tag-banner, de titel
