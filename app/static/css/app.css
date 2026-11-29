@@ -4793,3 +4793,37 @@ ul.rt-checklist > li[data-checked="1"]::before {
 .note-card[style*="--tag-hue"]::after,
 .snippet-card[style*="--tag-hue"]::after { width: 4px; }
 .note-card[style*="--tag-hue"] .note-card-header { padding-right: 8px; }
+
+/* Minimale regelafstand overal: kleine regelhoogte en nauwelijks ruimte tussen alinea's/regels in
+   notities, kanban-kaarten, taken, de editor en het scratchpad. */
+body,
+:root[data-density] body { line-height: 1.2; }
+
+.rich-editor, .scratchpad-page .rich-editor,
+.rich-html, .note-card-preview, .card-description, .inbox-item-text,
+.rich-editor-preview, .note-content, .rich-content,
+.task-card-preview, .snippet-card-description { line-height: 1.2; }
+
+.rich-editor p, .rich-html p, .note-card-preview p, .card-description p, .inbox-item-text p,
+.rich-editor-preview p, .note-content p, .rich-content p,
+.rich-editor ul, .rich-editor ol, .rich-html ul, .rich-html ol,
+.note-card-preview ul, .note-card-preview ol, .card-description ul, .card-description ol,
+.rich-editor-preview ul, .rich-editor-preview ol, .note-content ul, .note-content ol,
+.rich-content ul, .rich-content ol { margin-block: 0 1px; }
+
+.rich-editor li, .rich-html li, .note-card-preview li, .card-description li,
+.rich-editor-preview li, .note-content li, .rich-content li { margin: 0; }
+
+.rich-editor h1, .rich-editor h2, .rich-editor h3,
+.rich-html h1, .rich-html h2, .rich-html h3,
+.note-content h1, .note-content h2, .note-content h3,
+.rich-content h1, .rich-content h2, .rich-content h3 { margin: 2px 0 1px; line-height: 1.2; }
+
+ul.rt-checklist { margin: 1px 0; }
+ul.rt-checklist > li[data-checked] { margin: 0; min-height: 16px; }
+ul.rt-checklist > li[data-checked]::before { top: 2px; }
+
+.task-card-body, .task-card-main-row { line-height: 1.2; }
+.kanban-card .card-title { line-height: 1.2; }
+.kanban-card { padding-top: 6px; padding-bottom: 6px; }
+.kanban-card .card-description { margin-top: 2px; }
