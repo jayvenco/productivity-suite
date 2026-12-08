@@ -1,41 +1,32 @@
 {% extends "base.html" %}
+{% from "_icons.html" import icon %}
 {% block title %}{{ 'Notitie bewerken' if note else 'Nieuwe notitie' }} - Productivity Suite{% endblock %}
 {% block content %}
-<div class="form-page note-form-page">
-<h2>{{ 'Notitie bewerken' if note else 'Nieuwe notitie' }}</h2>
-{% if note and note.template_name %}<p class="tpl-hint" style="margin:-6px 0 8px">Gemaakt met sjabloon "{{ note.template_name }}" (versie {{ note.template_version }}) — deze notitie is zelfstandig en verandert niet mee met het sjabloon.</p>{% endif %}
-<form method="post" action="{{ '/notes/' ~ note.id if note else '/notes' }}" id="note-form">
-  <div class="field">
-    <label for="title">Titel</label>
-    <input type="text" id="title" name="title" required value="{{ note.title if note else '' }}">
-  </div>
-
-  <div class="field">
-    <label for="content">Inhoud</label>
-    <textarea name="content" id="content" data-rich-editor>{{ note.content if note else '' }}</textarea>
-  </div>
-
-  <div class="field">
-    <label for="tags">Tags (komma-gescheiden)</label>
-    <input type="text" id="tags" name="tags" value="{{ note.tags|map(attribute='name')|join(', ') if note else '' }}">
-  </div>
-
-  <div class="field">
-    <label style="display:flex;align-items:center;gap:6px;color:var(--text)">
-      <input type="checkbox" name="is_temp" value="true" class="round-checkbox" {{ 'checked' if note and note.is_temp }}>
-      Tijdelijke notitie (wordt na een week automatisch verwijderd)
+<div class="composer-page">
+{% if note and note.template_name %}<p class="tpl-hint">Gemaakt met sjabloon "{{ note.template_name }}" (versie {{ note.template_version }}) — deze notitie is zelfstandig en verandert niet mee met het sjabloon.</p>{% endif %}
+<form method="post" action="{{ '/notes/' ~ note.id if note else '/notes' }}" id="note-form" class="composer">
+  <input type="text" id="title" name="title" class="composer-title" placeholder="Titel (optioneel)" aria-label="Titel" value="{{ note.title if note else '' }}">
+  <textarea name="content" id="content" data-rich-editor placeholder="Ik heb een nieuw idee..." aria-label="Inhoud">{{ note.content if note else '' }}</textarea>
+  <div class="composer-footer">
+    <label class="composer-field" title="Tags (komma-gescheiden)">{{ icon("hash") }}
+      <input type="text" id="tags" name="tags" placeholder="tags" value="{{ note.tags|map(attribute='name')|join(', ') if note else '' }}">
     </label>
+    <button type="button" class="composer-btn" data-composer="attach" title="Afbeelding toevoegen">{{ icon("attach") }}</button>
+    <label class="composer-toggle" title="Tijdelijke notitie (wordt na een week automatisch verwijderd)">
+      <input type="checkbox" name="is_temp" value="true" {{ 'checked' if note and note.is_temp }}>{{ icon("clock") }}<span>Tijdelijk</span>
+    </label>
+    <span class="composer-spacer"></span>
+    <button type="button" class="composer-btn" data-composer="expand" title="Volledig scherm">{{ icon("expand") }}</button>
+    <a href="/notes" class="composer-cancel">Annuleren</a>
+    <button type="submit" class="composer-send" title="Opslaan (Ctrl/Cmd+Enter)" aria-label="Opslaan">{{ icon("send") }}</button>
   </div>
-
-  <button type="submit" class="btn">Opslaan</button>
-  <a href="/notes" class="btn btn-secondary">Annuleren</a>
 </form>
 
 {% if note %}
-<form method="post" action="/notes/{{ note.id }}/delete" onsubmit="return confirm('Notitie verwijderen?')" style="display:inline-block;margin-top:8px">
-  <button type="submit" class="btn btn-danger">Verwijderen</button>
+<form method="post" action="/notes/{{ note.id }}/delete" onsubmit="return confirm('Notitie verwijderen?')" class="composer-delete">
+  <button type="submit" class="composer-cancel">Notitie verwijderen</button>
 </form>
 {% endif %}
 </div>
-
+<script src="{{ static_url('js/composer.js') }}"></script>
 {% endblock %}

@@ -4842,3 +4842,59 @@ ul.rt-checklist > li[data-checked]::before { top: 2px; }
 .nav-item { color: var(--text-muted); }
 .nav-item:hover { color: var(--text); }
 .nav-item.active { background: var(--bg-hover); color: var(--text); font-weight: 600; }
+
+/* ---- Invoerscherm (nieuwe/bewerkte notitie en taak): één rustig kader ---- */
+.composer-page { width: 100%; }
+.composer-top { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+.composer {
+  display: flex; flex-direction: column; gap: 4px;
+  background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 10px;
+  padding: 10px 12px 8px;
+}
+.composer:focus-within { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
+.composer input.composer-title {
+  width: 100%; border: 0; background: none; color: var(--text); padding: 2px 2px 4px;
+  font-size: 15px; font-weight: 600; outline: none;
+}
+.composer .rich-wrap { flex: 1; }
+.composer .rich-toolbar { gap: 2px; margin: 0 0 4px; align-items: center; }
+.composer .rich-toolbar button,
+.composer .rich-toolbar select {
+  background: none; border: 0; color: var(--text-muted); min-width: 26px; height: 26px; padding: 2px 5px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.composer .rich-toolbar button:hover,
+.composer .rich-toolbar select:hover { background: var(--bg-hover); color: var(--text); }
+.composer .rich-toolbar .rt-table-tools[hidden] { display: none; }
+.rich-toolbar button svg { width: 16px; height: 16px; }
+.composer .rich-editor {
+  background: none; border: 0; padding: 4px 2px; min-height: 220px; max-height: 60vh; overflow-y: auto;
+}
+.composer-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 6px; }
+.composer-spacer { flex: 1; }
+.composer-field { display: inline-flex; align-items: center; gap: 4px; color: var(--text-muted); margin: 0; }
+.composer .composer-field input,
+.composer .composer-field select {
+  width: auto; max-width: 170px; border: 0; background: none; color: var(--text); padding: 3px 4px; font-size: 12.5px;
+}
+.composer-btn, .composer-toggle {
+  display: inline-flex; align-items: center; gap: 4px; margin: 0; padding: 4px 7px; border: 0; border-radius: 6px;
+  background: none; color: var(--text-muted); font-size: 12.5px; cursor: pointer;
+}
+.composer-btn:hover, .composer-toggle:hover { background: var(--bg-hover); color: var(--text); }
+.composer-toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.composer-toggle:has(input:checked) { color: #86efac; background: rgba(134, 239, 172, 0.14); }
+.composer-toggle:has(input:focus-visible) { outline: 2px solid var(--accent); }
+.composer-cancel {
+  background: none; border: 0; color: var(--text-muted); font-size: 12.5px; text-decoration: none; cursor: pointer; padding: 4px 6px;
+}
+.composer-cancel:hover { color: var(--text); }
+.composer-send {
+  display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 30px; border: 0;
+  border-radius: 8px; background: var(--accent); color: var(--accent-text); cursor: pointer;
+}
+.composer-delete { margin-top: 8px; text-align: right; }
+.composer.composer-expanded { position: fixed; inset: 12px; z-index: 1200; overflow: auto; }
+.composer.composer-expanded .rich-editor { min-height: 0; max-height: none; height: 100%; }
+.composer.composer-expanded .rich-wrap { flex: 1; min-height: 0; }
+.composer-send { margin-left: auto; }

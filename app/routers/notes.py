@@ -12,7 +12,7 @@ from app.database import get_db
 from app.models.note import Note
 from app.models.tag import Tag
 from app.models.user import User
-from app.services.richtext import sanitize_note_html
+from app.services.richtext import sanitize_note_html, title_or_first_line
 from app.services.tags import resolve_tags
 from app.templating import templates
 
@@ -130,14 +130,19 @@ def new_note_form(request: Request, user: User = Depends(require_user)):
 
 @router.post("")
 def create_note(
-    title: str = Form(...),
+    title: str = Form(""),
     content: str = Form(""),
     tags: str = Form(""),
     is_temp: bool = Form(False),
     user: User = Depends(require_user),
     db: Session = Depends(get_db),
 ):
-    note = Note(user_id=user.id, title=title.strip(), content=sanitize_note_html(content), is_temp=is_temp)
+    note = Note(
+        user_id=user.id,
+        title=title_or_first_line(title, content, "Naamloze notitie"),
+        content=sanitize_note_html(content),
+        is_temp=is_temp,
+    )
     note.tags = resolve_tags(db, tags)
     db.add(note)
     db.commit()
@@ -155,7 +160,7 @@ def edit_note_form(
 @router.post("/{note_id}")
 def update_note(
     note_id: int,
-    title: str = Form(...),
+    title: str = Form(""),
     content: str = Form(""),
     tags: str = Form(""),
     is_temp: bool = Form(False),
@@ -163,7 +168,7 @@ def update_note(
     db: Session = Depends(get_db),
 ):
     note = _get_note_or_404(db, note_id, user.id)
-    note.title = title.strip()
+    note.title = title_or_first_line(title, content, "Naamloze notitie")
     note.content = sanitize_note_html(content)
     note.tags = resolve_tags(db, tags)
     note.is_temp = is_temp

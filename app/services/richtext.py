@@ -105,6 +105,11 @@ def split_rich(text: str) -> tuple[str, str]:
     return title, rest.strip()
 
 
+def title_or_first_line(title: str, body: str, fallback: str) -> str:
+    """Titel is optioneel in het invoerscherm: leeg = eerste regel van de tekst, anders `fallback`."""
+    return title.strip() or split_rich(body or "")[0].strip() or fallback
+
+
 def html_checklist_progress(text: str | None) -> tuple[int, int]:
     """(afgevinkt, totaal) van de afvinkbare items in HTML-inhoud."""
     marks = _CHECK_LI.findall(text or "")

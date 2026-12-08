@@ -84,22 +84,22 @@
   }
 
   const TOOLBAR = `
-    <button type="button" data-cmd="bold" title="Vet (Cmd/Ctrl+B)"><b>V</b></button>
-    <button type="button" data-cmd="italic" title="Cursief (Cmd/Ctrl+I)"><i>C</i></button>
-    <button type="button" data-cmd="underline" title="Onderstrepen (Cmd/Ctrl+U)"><u>O</u></button>
-    <button type="button" data-cmd="strikeThrough" title="Doorhalen"><s>D</s></button>
+    <button type="button" data-cmd="bold" title="Vet (Cmd/Ctrl+B)"><b>B</b></button>
+    <button type="button" data-cmd="italic" title="Cursief (Cmd/Ctrl+I)"><i>I</i></button>
+    <button type="button" data-cmd="underline" title="Onderstrepen (Cmd/Ctrl+U)"><u>U</u></button>
+    <button type="button" data-cmd="strikeThrough" title="Doorhalen"><s>S</s></button>
     <select data-cmd="formatBlock" title="Kop">
       <option value="p">Normale tekst</option>
       <option value="h2">Kop 1</option>
       <option value="h3">Kop 2</option>
     </select>
-    <button type="button" data-cmd="insertUnorderedList" title="Opsomming">• Lijst</button>
-    <button type="button" data-cmd="insertOrderedList" title="Genummerde lijst">1. Lijst</button>
-    <button type="button" data-cmd="checklist" title="Afvinkbare checklist">☑ Checklist</button>
+    <button type="button" data-cmd="insertUnorderedList" title="Opsomming"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></button>
+    <button type="button" data-cmd="insertOrderedList" title="Genummerde lijst"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h10M10 12h10M10 18h10M4 5l1.5-1v5M4 15h2.5L4 19h2.5"/></svg></button>
+    <button type="button" data-cmd="checklist" title="Afvinkbare checklist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l2 2 3-4M3 17l2 2 3-4M11 7h10M11 18h10"/></svg></button>
     <button type="button" data-cmd="blockquote" title="Citaat">❝</button>
-    <button type="button" data-cmd="createLink" title="Link invoegen">Link</button>
+    <button type="button" data-cmd="createLink" title="Link invoegen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 006 .5l3-3a4 4 0 00-5.7-5.7l-1.2 1.2M14 10a4 4 0 00-6-.5l-3 3a4 4 0 005.7 5.7l1.2-1.2"/></svg></button>
     <button type="button" data-cmd="code" title="Code">&lt;/&gt;</button>
-    <button type="button" data-cmd="table" title="Tabel invoegen">▦ Tabel</button>
+    <button type="button" data-cmd="table" title="Tabel invoegen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16M15 4v16"/></svg></button>
     <span class="rt-table-tools" hidden>
       <button type="button" data-cmd="tbl-row-add" title="Rij eronder toevoegen">+ rij</button>
       <button type="button" data-cmd="tbl-col-add" title="Kolom rechts toevoegen">+ kolom</button>
@@ -107,10 +107,10 @@
       <button type="button" data-cmd="tbl-col-del" title="Kolom verwijderen">− kolom</button>
       <button type="button" data-cmd="tbl-del" title="Tabel verwijderen">✕ tabel</button>
     </span>
-    <button type="button" data-cmd="insertImage" title="Afbeelding invoegen (of plak/sleep er een)">🖼</button>
+    <button type="button" data-cmd="insertImage" title="Afbeelding invoegen (of plak/sleep er een)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-9 9"/></svg></button>
     <button type="button" data-cmd="undo" title="Ongedaan maken">↶</button>
     <button type="button" data-cmd="redo" title="Opnieuw">↷</button>
-    <button type="button" data-cmd="removeFormat" title="Opmaak wissen">Wissen</button>`;
+    <button type="button" data-cmd="removeFormat" title="Opmaak wissen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10M5 15l9-10 6 5-8 9H9z"/></svg></button>`;
 
   function create(textarea) {
     if (textarea.richEditor) return textarea.richEditor;

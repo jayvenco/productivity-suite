@@ -331,3 +331,8 @@ def test_note_card_exposes_tag_hue_for_themes_like_bubbles(logged_in_client):
 
     ids = re.findall(r'href="/notes/(\d+)/edit"', listing)
     logged_in_client.post("/notes/bulk-delete", data={"note_ids": ids})
+
+
+def test_note_title_is_optional_and_taken_from_first_line(logged_in_client):
+    logged_in_client.post("/notes", data={"title": "", "content": "<p>Idee uit eerste regel</p><p>meer</p>", "tags": ""})
+    assert "Idee uit eerste regel</a>" in logged_in_client.get("/notes").text

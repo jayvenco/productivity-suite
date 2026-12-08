@@ -12,7 +12,7 @@ from app.database import get_db
 from app.models.tag import Tag
 from app.models.task import Task, TaskStatus
 from app.models.user import User
-from app.services.richtext import sanitize_rich
+from app.services.richtext import sanitize_rich, title_or_first_line
 from app.services.tags import resolve_tags
 from app.templating import templates
 
@@ -264,7 +264,7 @@ def new_task_form(request: Request, user: User = Depends(require_user)):
 @router.post("")
 def create_task(
     request: Request,
-    title: str = Form(...),
+    title: str = Form(""),
     description: str = Form(""),
     deadline: str = Form(""),
     tags: str = Form(""),
@@ -275,7 +275,7 @@ def create_task(
 ):
     task = Task(
         user_id=user.id,
-        title=title.strip(),
+        title=title_or_first_line(title, description, "Naamloze taak"),
         description=sanitize_rich(description),
         deadline=date.fromisoformat(deadline) if deadline else None,
         priority=priority,
@@ -296,7 +296,7 @@ def edit_task_form(task_id: int, request: Request, user: User = Depends(require_
 @router.post("/{task_id}")
 def update_task(
     task_id: int,
-    title: str = Form(...),
+    title: str = Form(""),
     description: str = Form(""),
     deadline: str = Form(""),
     status_value: str = Form(...),
@@ -307,7 +307,7 @@ def update_task(
     db: Session = Depends(get_db),
 ):
     task = _get_task_or_404(db, task_id, user.id)
-    task.title = title.strip()
+    task.title = title_or_first_line(title, description, "Naamloze taak")
     task.description = sanitize_rich(description)
     task.deadline = date.fromisoformat(deadline) if deadline else None
     _apply_status(task, TaskStatus(status_value))
