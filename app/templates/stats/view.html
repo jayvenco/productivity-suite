@@ -74,6 +74,37 @@
   </div>
 </div>
 
+<div class="chart-block" id="heatmap">
+  <h3>Aangemaakte items per dag</h3>
+  <p class="chart-note">{{ heatmap.total }} aangemaakt op {{ heatmap.active_days }} dagen (drukste dag: {{ heatmap.highest }}). Verwijderde items tellen niet mee.</p>
+  <div class="heatmap-filters">
+    {% for key, label in heatmap.types %}
+    <a href="/stats?heat={{ key }}&months={{ heatmap.months }}#heatmap" class="heatmap-chip {{ 'active' if heatmap.kind == key }}">{{ label }}</a>
+    {% endfor %}
+    <span class="heatmap-filters-gap"></span>
+    {% for value, label in heatmap.periods %}
+    <a href="/stats?heat={{ heatmap.kind }}&months={{ value }}#heatmap" class="heatmap-chip {{ 'active' if heatmap.months == value }}">{{ label }}</a>
+    {% endfor %}
+  </div>
+  <div class="heatmap-scroll">
+    <div class="heatmap">
+      {% for week in heatmap.weeks %}
+      <div class="heatmap-week">
+        <span class="heatmap-month">{{ week.label }}</span>
+        {% for day in week.days %}
+          {% if day %}<span class="heatmap-day level-{{ day.level }}" title="{{ day.date }}: {{ day.count }} aangemaakt"></span>
+          {% else %}<span class="heatmap-day heatmap-empty"></span>{% endif %}
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="heatmap-legend">Minder
+    {% for level in range(5) %}<span class="heatmap-day level-{{ level }}"></span>{% endfor %}
+    Meer
+  </div>
+</div>
+
 <div class="chart-block">
   <h3>Focustijd per dag (laatste 14 dagen)</h3>
   <p class="chart-note">De stippellijn toont het gemiddelde over deze periode.</p>

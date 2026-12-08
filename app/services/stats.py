@@ -8,6 +8,8 @@ from sqlalchemy.orm import Session
 from app.models.kanban import KanbanBoard, KanbanCard
 from app.models.note import Note
 from app.models.pomodoro import PomodoroPhase, PomodoroSession, PomodoroStatus
+from app.models.snippet import Snippet
+from app.models.sticky import Sticky
 from app.models.task import Task, TaskStatus
 
 DAY_CHART_LENGTH = 14
@@ -306,4 +308,78 @@ def compute_activity_charts(db: Session, user_id: int) -> dict:
         "items_by_month": _grouped_bars(
             created_by_month, done_by_month, months, label_fn=lambda ym: date(ym[0], ym[1], 1).strftime("%b")
         ),
+    }
+
+
+HEATMAP_TYPES = [
+    ("all", "Alles"),
+    ("notes", "Notities"),
+    ("tasks", "Taken"),
+    ("cards", "Kanban-kaarten"),
+    ("snippets", "Snippets"),
+    ("stickies", "Stickies"),
+]
+HEATMAP_PERIODS = [(3, "3 maanden"), (6, "6 maanden"), (12, "1 jaar")]
+_MONTH_NAMES = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"]
+
+
+def _created_dates(db: Session, user_id: int, kind: str, since: datetime) -> list[date]:
+    queries = {
+        "notes": db.query(Note.created_at).filter(Note.user_id == user_id, Note.created_at >= since),
+        "tasks": db.query(Task.created_at).filter(Task.user_id == user_id, Task.created_at >= since),
+        "cards": db.query(KanbanCard.created_at)
+        .join(KanbanBoard, KanbanCard.board_id == KanbanBoard.id)
+        .filter(KanbanBoard.user_id == user_id, KanbanCard.created_at >= since),
+        "snippets": db.query(Snippet.created_at).filter(Snippet.user_id == user_id, Snippet.created_at >= since),
+        "stickies": db.query(Sticky.created_at).filter(Sticky.user_id == user_id, Sticky.created_at >= since),
+    }
+    selected = queries.values() if kind == "all" else [queries[kind]]
+    return [created.date() for query in selected for (created,) in query if created]
+
+
+def compute_heatmap(db: Session, user_id: int, kind: str = "all", months: int = 12) -> dict:
+    """Aantal aangemaakte items per dag, als weekkolommen (maandag bovenaan) zoals een
+    GitHub-heatmap. Alleen items die nog bestaan tellen mee."""
+    kind = kind if kind in dict(HEATMAP_TYPES) else "all"
+    months = months if months in dict(HEATMAP_PERIODS) else 12
+    today = date.today()
+    start = today - timedelta(days=round(months * 365 / 12) - 1)
+
+    counts: dict[date, int] = {}
+    for day in _created_dates(db, user_id, kind, datetime.combine(start, time.min)):
+        if day <= today:
+            counts[day] = counts.get(day, 0) + 1
+    highest = max(counts.values(), default=0)
+
+    weeks = []
+    cursor = start - timedelta(days=start.weekday())
+    previous_month = None
+    while cursor <= today:
+        days = []
+        for offset in range(7):
+            day = cursor + timedelta(days=offset)
+            if day < start or day > today:
+                days.append(None)
+                continue
+            count = counts.get(day, 0)
+            level = min(4, -(-count * 4 // highest)) if count else 0
+            days.append({"date": day.isoformat(), "count": count, "level": level})
+        first = max(cursor, start)
+        label = _MONTH_NAMES[first.month - 1] if first.month != previous_month else ""
+        previous_month = first.month
+        weeks.append({"label": label, "days": days})
+        cursor += timedelta(days=7)
+    # Een eerste maand met maar één kolom zou over het volgende label heen vallen.
+    if len(weeks) > 1 and weeks[1]["label"]:
+        weeks[0]["label"] = ""
+
+    return {
+        "kind": kind,
+        "months": months,
+        "weeks": weeks,
+        "total": sum(counts.values()),
+        "active_days": len(counts),
+        "highest": highest,
+        "types": HEATMAP_TYPES,
+        "periods": HEATMAP_PERIODS,
     }

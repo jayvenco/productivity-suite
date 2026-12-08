@@ -133,6 +133,8 @@ Gebouwd:
   **AI-zoeken** (knop ✨ op Zoeken) zoekt op betekenis met OpenAI-embeddings en je eigen
   OpenAI-sleutel. Alleen bij een klik op die knop gaan de vraag en de tekst van notities, taken en
   kanban-kaarten naar OpenAI (snippets niet); vectoren worden lokaal gecachet.
+  **Statistieken** heeft een heatmap van aangemaakte items per dag (alles, notities, taken,
+  kanban-kaarten, snippets of stickies; over 3, 6 of 12 maanden).
   Tags hebben een 50% transparante vulling.
   Geselecteerde/afgevinkte rondjes (selectievakjes, taken, checklists) knipperen lichtgroen.
   Op mobiel (≤768px) toont het takenoverzicht automatisch compact: alleen de tag-banner, de titel

@@ -4901,3 +4901,22 @@ ul.rt-checklist > li[data-checked]::before { top: 2px; }
 
 .search-ai-hint { color: var(--text-muted); font-size: 11.5px; margin: 4px 0 12px; max-width: 720px; }
 .search-ai-preview { color: var(--text-muted); font-size: 12px; flex-basis: 100%; }
+
+/* ---- Heatmap: aangemaakte items per dag (statistieken) ---- */
+.heatmap-filters { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
+.heatmap-filters-gap { flex: 1; min-width: 12px; }
+.heatmap-chip { font-size: 12px; padding: 2px 9px; border-radius: 6px; border: 1px solid var(--border); color: var(--text-muted); text-decoration: none; }
+.heatmap-chip.active { background: var(--bg-hover); color: var(--text); font-weight: 600; }
+.heatmap-scroll { overflow-x: auto; padding-bottom: 4px; }
+.heatmap { display: flex; gap: 3px; width: max-content; }
+.heatmap-week { display: flex; flex-direction: column; gap: 3px; width: 13px; }
+.heatmap-month { height: 14px; font-size: 10.5px; line-height: 14px; color: var(--text-muted); white-space: nowrap; }
+.heatmap-day { display: inline-block; width: 13px; height: 13px; border-radius: 3px; }
+.heatmap-day.heatmap-empty { background: none; }
+.heatmap-day.level-0 { background: color-mix(in srgb, var(--text) 9%, transparent); }
+.heatmap-day.level-1 { background: rgba(34, 197, 94, 0.28); }
+.heatmap-day.level-2 { background: rgba(34, 197, 94, 0.5); }
+.heatmap-day.level-3 { background: rgba(34, 197, 94, 0.74); }
+.heatmap-day.level-4 { background: #22c55e; }
+.heatmap-legend { display: flex; align-items: center; gap: 4px; justify-content: flex-end; margin-top: 6px; font-size: 11px; color: var(--text-muted); }
+.heatmap { padding-right: 14px; }

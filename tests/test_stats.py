@@ -68,3 +68,22 @@ def test_done_task_increments_todays_done_bar(logged_in_client):
     assert after["items_by_day"]["points"][-1]["done"] == before_today + 1
 
     logged_in_client.post(f"/tasks/{task_id}/delete")
+
+
+def test_heatmap_counts_created_items_per_day(logged_in_client):
+    import re
+    from datetime import datetime, timezone
+
+    def total(kind):
+        page = logged_in_client.get("/stats", params={"heat": kind, "months": 3}).text
+        return int(re.search(r"(\d+) aangemaakt op", page).group(1))
+
+    before_notes, before_all = total("notes"), total("all")
+    logged_in_client.post("/notes", data={"title": "Heatmap notitie", "content": "", "tags": ""})
+    assert total("notes") == before_notes + 1
+    assert total("all") == before_all + 1
+
+    page = logged_in_client.get("/stats", params={"heat": "bogus", "months": 999}).text
+    today = datetime.now(timezone.utc).date().isoformat()
+    assert 'id="heatmap"' in page
+    assert f'title="{today}:' in page
