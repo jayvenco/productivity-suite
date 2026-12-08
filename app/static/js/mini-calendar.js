@@ -101,9 +101,6 @@ document.addEventListener("DOMContentLoaded", () => {
       cell.insertAdjacentHTML("beforeend", '<span class="mini-calendar-dot"></span>');
     }
     closeQuickAdd();
-
-    // De "Komende deadlines"-widget kan nu ook deze nieuwe taak bevatten.
-    document.dispatchEvent(new Event("deadlines:refresh"));
   });
 
   loadMonth();
