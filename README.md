@@ -26,7 +26,6 @@ Gebouwd:
 - SQLite-datamodel via SQLAlchemy (Users, Tasks, Tags, Kanban board/columns/swimlanes/cards, Pomodoro-sessies)
 - Sessie-based auth (single-user, seed-account, wachtwoord wijzigen via Account-pagina)
 - Taken: CRUD, deadline, status, tags, markdown-beschrijving
-- Sidebar-widget "Komende deadlines" (eerstvolgende 5 taken met deadline)
 - Kanban-bord met **swimlanes** (rijen); elke swimlane heeft haar **eigen kolommen**
   (start met Backlog/Todo/In Progress/Done, per swimlane onafhankelijk uit te breiden) én een
   **accentkleur** op haar kolommen (net als tags — direct herkenbaar welke kolom bij welke
@@ -127,6 +126,13 @@ Gebouwd:
   **Regelafstand** (Settings → Weergave: Minimaal/Compact/Normaal/Ruim; standaard Minimaal =
   regelhoogte 1,2 en nauwelijks ruimte tussen alinea's) geldt voor notities, kanban-kaarten, taken,
   de editor en het scratchpad (`data-line-spacing`, CSS-variabelen `--line-height`/`--para-gap`).
+  **Invoerscherm** voor notities en taken (geïnspireerd op Blinko): één rustig kader met subtiele
+  werkbalk, onderin tags, afbeelding, opties en een verzendknop (Ctrl/Cmd+Enter). De titel is
+  optioneel (leeg = eerste regel van de tekst). Het menu heeft eenvoudige lijniconen, zonder
+  "Komende deadlines"; de hoeken zijn iets minder rond.
+  **AI-zoeken** (knop ✨ op Zoeken) zoekt op betekenis met OpenAI-embeddings en je eigen
+  OpenAI-sleutel. Alleen bij een klik op die knop gaan de vraag en de tekst van notities, taken en
+  kanban-kaarten naar OpenAI (snippets niet); vectoren worden lokaal gecachet.
   Tags hebben een 50% transparante vulling.
   Geselecteerde/afgevinkte rondjes (selectievakjes, taken, checklists) knipperen lichtgroen.
   Op mobiel (≤768px) toont het takenoverzicht automatisch compact: alleen de tag-banner, de titel
@@ -452,7 +458,7 @@ Gebouwd:
 - **Mini-kalender in de sidebar**: een compact maandoverzicht op elke pagina, met een **rood
   stipje** op elke dag die een taak-deadline of afspraak heeft. Klik op een dag om direct
   (zonder de pagina te verlaten) een **taak aan te maken met die dag als deadline** — verschijnt
-  meteen in de takenlijst en het "Komende deadlines"-widgetje. De maandnaam bovenin is ook een
+  meteen in de takenlijst en de mini-kalender. De maandnaam bovenin is ook een
   link naar de volledige kalenderpagina (maand-/weekweergave)
 - **API voor externe agents/scripts** (Account → API-token): een los token (los van je
   wachtwoord, `Authorization: Bearer <token>`-header) waarmee een extern script taken,
@@ -758,8 +764,8 @@ Alternatief: template `unraid/productivity-suite.xml` handmatig in de templates-
    standaardwachtwoord-waarschuwing verschijnt, wijzig het wachtwoord via Account en
    controleer dat de waarschuwing verdwijnt.
 2. Nieuwe taak aanmaken met titel, beschrijving (markdown), deadline binnen 3 dagen en tags
-   → controleer dat de "bijna deadline"-badge verschijnt op de takenlijst én in het
-   "Komende deadlines"-widgetje in de sidebar. Klik ergens op de taakkaart (niet de cirkel of
+   → controleer dat de "bijna deadline"-badge verschijnt op de takenlijst.
+    Klik ergens op de taakkaart (niet de cirkel of
    een tag) → opent de bewerkpagina.
 3. Taak bewerken en status wijzigen naar "done". Op de takenlijst de ronde afvink-cirkel
    gebruiken → status wisselt direct tussen "todo" en "done" (cirkel vult zich, titel wordt
@@ -1450,8 +1456,8 @@ Alternatief: template `unraid/productivity-suite.xml` handmatig in de templates-
   locale ingesteld. Nieuwe/bewerkte afspraken gebruiken dezelfde eigen-pagina-aanpak als
   Taken/Notities/Snippets (`/calendar/events/new`, `?on=<datum>` vult de datum voor) i.p.v.
   een modal per dagcel, wat bij 35-42 cellen per maand een hoop overbodige HTML zou zijn.
-- **Mini-kalender in de sidebar**: staat in `base.html` (dus op elke pagina) en wordt net als
-  het "Komende deadlines"-widgetje via een kleine JSON-feed gevuld (`GET /calendar/widget`,
+- **Mini-kalender in de sidebar**: staat in `base.html` (dus op elke pagina) en wordt
+  via een kleine JSON-feed gevuld (`GET /calendar/widget`,
   `app/static/js/mini-calendar.js`) i.p.v. server-side in elke route te renderen. De rode
   stipjes komen uit `_marked_dates()` in `app/routers/calendar.py`: een simpele union van
   taak-deadlines en afspraak-datums in de zichtbare maand. Snel een taak aanmaken gaat via

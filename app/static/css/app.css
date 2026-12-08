@@ -4898,3 +4898,6 @@ ul.rt-checklist > li[data-checked]::before { top: 2px; }
 .composer.composer-expanded .rich-editor { min-height: 0; max-height: none; height: 100%; }
 .composer.composer-expanded .rich-wrap { flex: 1; min-height: 0; }
 .composer-send { margin-left: auto; }
+
+.search-ai-hint { color: var(--text-muted); font-size: 11.5px; margin: 4px 0 12px; max-width: 720px; }
+.search-ai-preview { color: var(--text-muted); font-size: 12px; flex-basis: 100%; }

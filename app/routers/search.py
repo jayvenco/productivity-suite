@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, Form, Request
 from sqlalchemy import or_
 from sqlalchemy.orm import Session, selectinload
 
@@ -14,6 +14,7 @@ from app.models.snippet import Snippet, SnippetFile
 from app.models.tag import Tag
 from app.models.task import Task
 from app.models.user import User
+from app.services import ai_search
 from app.templating import templates
 
 router = APIRouter(prefix="/search", tags=["search"])
@@ -123,5 +124,40 @@ def search(
             "mindmaps": mindmaps,
             "events": events,
             "all_tags": all_tags,
+        },
+    )
+
+
+@router.post("/ai")
+def search_ai(
+    request: Request,
+    q: str = Form(""),
+    user: User = Depends(require_user),
+    db: Session = Depends(get_db),
+):
+    """Zoeken op betekenis. Een POST op knopdruk: alleen dan gaat er tekst naar OpenAI."""
+    q = q.strip()
+    results: list[dict] = []
+    error = ""
+    if not q:
+        error = "Typ eerst een vraag of omschrijving."
+    else:
+        try:
+            results = ai_search.search(db, user, q)
+        except ai_search.AiSearchError as exc:
+            error = str(exc)
+    return templates.TemplateResponse(
+        request,
+        "search/results.html",
+        {
+            "user": user,
+            "q": q,
+            "tag": "",
+            "has_query": False,
+            "total": 0,
+            "ai_mode": True,
+            "ai_results": results,
+            "ai_error": error,
+            "all_tags": db.query(Tag).order_by(Tag.name).all(),
         },
     )

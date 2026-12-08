@@ -14,9 +14,27 @@
     {% endfor %}
   </select>
   <button type="submit" class="btn">Zoeken</button>
+  <button type="submit" class="btn btn-secondary" formmethod="post" formaction="/search/ai">✨ AI-zoeken</button>
 </form>
+<p class="search-ai-hint">AI-zoeken zoekt op betekenis. Alleen als je op die knop klikt, gaan je vraag en de tekst van je notities, taken en kanban-kaarten (geen snippets) met jouw OpenAI-sleutel naar OpenAI.</p>
 
-{% if not has_query %}
+{% if ai_mode %}
+  {% if ai_error %}<div class="error">{{ ai_error }}</div>
+  {% elif not ai_results %}<p class="empty-state">Geen resultaten gevonden.</p>
+  {% else %}
+  <section class="search-section">
+    <h3>Meest relevant</h3>
+    <ul class="search-result-list">
+      {% for item in ai_results %}
+      <li class="search-result-item">
+        <span class="tag">{{ item.label }}</span> <a href="{{ item.url }}">{{ item.title }}</a>
+        {% if item.preview %}<div class="search-ai-preview">{{ item.preview }}</div>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+{% elif not has_query %}
   <p class="empty-state">Typ een woord of kies een tag om te zoeken over al je taken, notities, kanban-kaarten, snippets, mindmaps en kalenderafspraken.</p>
 {% elif total == 0 %}
   <p class="empty-state">Geen resultaten gevonden.</p>
