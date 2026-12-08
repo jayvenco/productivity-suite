@@ -4940,3 +4940,18 @@ ul.rt-checklist > li[data-checked]::before { top: 2px; }
 .accent-swatch-azure { background: #0ea5e9; }
 .accent-swatch-grey { background: #8b95a5; }
 .accent-swatch-tan { background: #b98a5e; }
+
+/* ---- AI-paneel van de editor ---- */
+.ai-panel {
+  position: fixed; right: 16px; bottom: 16px; z-index: 3000; width: min(460px, calc(100vw - 32px));
+  max-height: min(70vh, 620px); display: flex; flex-direction: column; background: var(--bg-elevated);
+  color: var(--text); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 14px 44px rgba(0, 0, 0, 0.5);
+}
+.ai-panel-head { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+.ai-panel-head button { padding: 0 8px; }
+.ai-panel-body { padding: 10px; overflow: auto; }
+.ai-panel-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.ai-panel-actions .btn { font-size: 12.5px; padding: 4px 10px; }
+.ai-panel-hint { color: var(--text-muted); font-size: 12px; margin: 8px 0; }
+.ai-panel-preview { border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; margin-bottom: 10px; max-height: 40vh; overflow: auto; }
+.rich-toolbar button[data-cmd="ai"] { font-weight: 600; white-space: nowrap; }

@@ -10,6 +10,7 @@ from app.database import Base, SessionLocal, engine
 from app.models.user import User
 from app.routers import (
     account,
+    ai,
     api,
     auth,
     calendar,
@@ -54,6 +55,7 @@ app.mount("/static", StaticFiles(directory=str(BASE_DIR / "app" / "static")), na
 app.include_router(pwa.router)
 app.include_router(auth.router)
 app.include_router(account.router)
+app.include_router(ai.router)
 app.include_router(tasks.router)
 app.include_router(kanban.router)
 app.include_router(mindmap.router)

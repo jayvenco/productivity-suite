@@ -138,6 +138,10 @@ Gebouwd:
   **Accentkleur** (Settings → Weergave): oranje, groen, blauw, azuur, grijs of lichtbruin, in elk
   thema; ook de merknaam, kanban-titels, Pomodoro-timer en snelknop volgen deze kleur (standaard
   "Van het thema").
+  **AI in de editor** (knop ✨ AI): spelling & grammatica, herschrijven, korter, samenvatten,
+  zakelijker, vertalen (Engels/Nederlands) of een eigen opdracht, op de selectie of de hele tekst.
+  Je ziet eerst een voorbeeld (vervangen, eronder invoegen of annuleren; ongedaan maken kan).
+  Gebruikt je OpenAI-sleutel; pas na je keuze gaat die tekst naar OpenAI (afbeeldingen niet).
   Tags hebben een 50% transparante vulling.
   Geselecteerde/afgevinkte rondjes (selectievakjes, taken, checklists) knipperen lichtgroen.
   Op mobiel (≤768px) toont het takenoverzicht automatisch compact: alleen de tag-banner, de titel

@@ -110,7 +110,8 @@
     <button type="button" data-cmd="insertImage" title="Afbeelding invoegen (of plak/sleep er een)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-9 9"/></svg></button>
     <button type="button" data-cmd="undo" title="Ongedaan maken">↶</button>
     <button type="button" data-cmd="redo" title="Opnieuw">↷</button>
-    <button type="button" data-cmd="removeFormat" title="Opmaak wissen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10M5 15l9-10 6 5-8 9H9z"/></svg></button>`;
+    <button type="button" data-cmd="removeFormat" title="Opmaak wissen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10M5 15l9-10 6 5-8 9H9z"/></svg></button>
+    <button type="button" data-cmd="ai" title="AI: grammatica, herschrijven, samenvatten">✨ AI</button>`;
 
   function create(textarea) {
     if (textarea.richEditor) return textarea.richEditor;
@@ -307,8 +308,12 @@
       const button = event.target.closest("button[data-cmd]");
       if (!button) return;
       event.preventDefault();
-      editor.focus();
       const cmd = button.dataset.cmd;
+      if (cmd === "ai") {
+        window.RichAI?.open(editor, button, sync); // vóór focus(): de selectie blijft zoals ze was
+        return;
+      }
+      editor.focus();
       if (cmd === "createLink") {
         const url = window.prompt("Link-URL:", "https://");
         if (url) document.execCommand("createLink", false, url);
