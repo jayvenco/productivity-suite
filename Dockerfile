@@ -3,6 +3,10 @@ FROM python:3.12-slim
 LABEL org.opencontainers.image.source="https://github.com/jayvenco/productivity-suite" \
       org.opencontainers.image.title="Productivity Suite" \
       org.opencontainers.image.description="Zelfgehoste productiviteitssuite (taken, notities, snippets, kanban)"
+# Unraid/Docker-dashboards: icoon en WebUI-knop, ook als de container niet via het script of de
+# template is aangemaakt (containers erven de labels van de image).
+LABEL net.unraid.docker.icon="https://raw.githubusercontent.com/jayvenco/productivity-suite/main/unraid/icon.png" \
+      net.unraid.docker.webui="http://[IP]:[PORT:8000]/"
 
 WORKDIR /app
 

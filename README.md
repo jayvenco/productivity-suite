@@ -755,6 +755,9 @@ Variabelen die je op de container hebt gezet (bv. `SNIPPETS_GIT_REPO`, `SNIPPETS
 opnieuw draaien van het script overgenomen. Instelbaar via omgevingsvariabelen: `HOST_PORT`, `APPDATA`, `IMAGE_TAG`, `GHCR_USER`/`GHCR_TOKEN`,
 `WHISPER_SERVICE_URL`, `WHISPER_MODEL`.
 
+Het container-icoon (hetzelfde logo als de favicon, `unraid/icon.png`) zit als label in de image
+zelf, dus ook een handmatig of via compose aangemaakte container toont het in de Docker-tab.
+
 Alternatief: template `unraid/productivity-suite.xml` handmatig in de templates-user-map zetten.
 
 ## Tests

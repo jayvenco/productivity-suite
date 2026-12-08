@@ -6,6 +6,9 @@ services:
     volumes:
       - ./data:/app/data
     restart: unless-stopped
+    labels:
+      net.unraid.docker.icon: "https://raw.githubusercontent.com/jayvenco/productivity-suite/main/unraid/icon.png"
+      net.unraid.docker.webui: "http://[IP]:[PORT:8000]/"
     # Optioneel, voor voice-notities (zie README -> Configuratie): wijst naar een losse,
     # zelf-gehoste Speaches-container (voorheen faster-whisper-server). Zonder deze
     # variabelen werkt de rest van de app gewoon door.
