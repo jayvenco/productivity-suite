@@ -4833,3 +4833,12 @@ ul.rt-checklist > li[data-checked]::before { top: 2px; }
 :root[data-line-spacing="compact"] { --line-height: 1.35; --para-gap: 3px; }
 :root[data-line-spacing="normal"] { --line-height: 1.5; --para-gap: 6px; }
 :root[data-line-spacing="relaxed"] { --line-height: 1.75; --para-gap: 10px; }
+
+/* Eenvoudig navigatiemenu: lijniconen zonder vlakje, rustige actieve rij. */
+.ico { width: 18px; height: 18px; flex-shrink: 0; }
+.nav-item { gap: 10px; padding: 6px 10px !important; font-size: 13px; }
+.nav-icon,
+.nav-item.active .nav-icon { width: 20px; height: 20px; background: none; color: inherit; }
+.nav-item { color: var(--text-muted); }
+.nav-item:hover { color: var(--text); }
+.nav-item.active { background: var(--bg-hover); color: var(--text); font-weight: 600; }

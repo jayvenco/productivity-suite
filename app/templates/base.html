@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+{%- from "_icons.html" import icon %}
 <html lang="nl" data-theme="{{ user.theme if user else 'dracula' }}" data-font="{{ user.font_family if user else 'system' }}" data-density="{{ user.density if user else 'comfortable' }}" data-line-spacing="{{ user.line_spacing if user and user.line_spacing else 'minimal' }}" data-background="{{ user.background if user else 'none' }}" style="--font-size-base: {{ user.font_size if user else 14 }}px; --background-opacity: {{ (user.background_opacity if user else 30) / 100 }}">
 <head>
   <meta charset="UTF-8">
@@ -58,22 +59,22 @@
         </form>
       </div>
 
-{% if user is none or user.module_visible('inbox') %}<div class="nav-inbox-row"><a href="/inbox" class="nav-item {{ 'active' if request.url.path.startswith('/inbox') }}"><span class="nav-icon">✎</span>Inbox<span class="nav-badge" id="inbox-badge" hidden></span></a><button type="button" class="nav-inbox-add" id="inbox-quick-btn" title="Snel typen (Alt+I)" aria-label="Snel typen">+</button></div>{% endif %}
-      {% if user is none or user.module_visible('scratchpad') %}<a href="/scratchpad" class="nav-item {{ 'active' if request.url.path.startswith('/scratchpad') }}"><span class="nav-icon">✍</span>Scratchpad</a>{% endif %}
-      {% if user is none or user.module_visible('tasks') %}<a href="/tasks" class="nav-item {{ 'active' if request.url.path.startswith('/tasks') }}"><span class="nav-icon">✓</span>Taken</a>{% endif %}
-{% if user is none or user.module_visible('kanban') %}<a href="/kanban" class="nav-item {{ 'active' if request.url.path.startswith('/kanban') }}"><span class="nav-icon">▦</span>Kanban</a>{% endif %}
-{% if user is none or user.module_visible('mindmap') %}<a href="/mindmap" class="nav-item {{ 'active' if request.url.path.startswith('/mindmap') }}"><span class="nav-icon">◇</span>Mindmap</a>{% endif %}
-{% if user is none or user.module_visible('notes') %}<a href="/notes" class="nav-item {{ 'active' if request.url.path.startswith('/notes') }}"><span class="nav-icon">▤</span>Notities</a>{% endif %}
-<button type="button" id="pomodoro-menu-btn" class="nav-item" {% if user and not user.module_visible('pomodoro') %}hidden{% endif %}><span class="nav-icon">◷</span>Pomodoro</button>
-{% if user is none or user.module_visible('stickies') %}<a href="/stickies" class="nav-item {{ 'active' if request.url.path.startswith('/stickies') }}"><span class="nav-icon">■</span>Stickies</a>{% endif %}
-{% if user is none or user.module_visible('snippets') %}<a href="/snippets" class="nav-item {{ 'active' if request.url.path.startswith('/snippets') }}"><span class="nav-icon">&lt;/&gt;</span>Snippets</a>{% endif %}
-{% if user is none or user.module_visible('calendar') %}<a href="/calendar" class="nav-item {{ 'active' if request.url.path.startswith('/calendar') }}"><span class="nav-icon">▢</span>Kalender</a>{% endif %}
-{% if user is none or user.module_visible('search') %}<a href="/search" class="nav-item {{ 'active' if request.url.path.startswith('/search') }}"><span class="nav-icon">⚲</span>Zoeken</a>{% endif %}
-{% if user is none or user.module_visible('graph') %}<a href="/graph" class="nav-item {{ 'active' if request.url.path.startswith('/graph') }}"><span class="nav-icon">◎</span>Graph</a>{% endif %}
-{% if user is none or user.module_visible('stats') %}<a href="/stats" class="nav-item {{ 'active' if request.url.path.startswith('/stats') }}"><span class="nav-icon">▲</span>Statistieken</a>{% endif %}
+{% if user is none or user.module_visible('inbox') %}<div class="nav-inbox-row"><a href="/inbox" class="nav-item {{ 'active' if request.url.path.startswith('/inbox') }}"><span class="nav-icon">{{ icon("inbox") }}</span>Inbox<span class="nav-badge" id="inbox-badge" hidden></span></a><button type="button" class="nav-inbox-add" id="inbox-quick-btn" title="Snel typen (Alt+I)" aria-label="Snel typen">+</button></div>{% endif %}
+      {% if user is none or user.module_visible('scratchpad') %}<a href="/scratchpad" class="nav-item {{ 'active' if request.url.path.startswith('/scratchpad') }}"><span class="nav-icon">{{ icon("scratchpad") }}</span>Scratchpad</a>{% endif %}
+      {% if user is none or user.module_visible('tasks') %}<a href="/tasks" class="nav-item {{ 'active' if request.url.path.startswith('/tasks') }}"><span class="nav-icon">{{ icon("tasks") }}</span>Taken</a>{% endif %}
+{% if user is none or user.module_visible('kanban') %}<a href="/kanban" class="nav-item {{ 'active' if request.url.path.startswith('/kanban') }}"><span class="nav-icon">{{ icon("kanban") }}</span>Kanban</a>{% endif %}
+{% if user is none or user.module_visible('mindmap') %}<a href="/mindmap" class="nav-item {{ 'active' if request.url.path.startswith('/mindmap') }}"><span class="nav-icon">{{ icon("mindmap") }}</span>Mindmap</a>{% endif %}
+{% if user is none or user.module_visible('notes') %}<a href="/notes" class="nav-item {{ 'active' if request.url.path.startswith('/notes') }}"><span class="nav-icon">{{ icon("notes") }}</span>Notities</a>{% endif %}
+<button type="button" id="pomodoro-menu-btn" class="nav-item" {% if user and not user.module_visible('pomodoro') %}hidden{% endif %}><span class="nav-icon">{{ icon("pomodoro") }}</span>Pomodoro</button>
+{% if user is none or user.module_visible('stickies') %}<a href="/stickies" class="nav-item {{ 'active' if request.url.path.startswith('/stickies') }}"><span class="nav-icon">{{ icon("stickies") }}</span>Stickies</a>{% endif %}
+{% if user is none or user.module_visible('snippets') %}<a href="/snippets" class="nav-item {{ 'active' if request.url.path.startswith('/snippets') }}"><span class="nav-icon">{{ icon("snippets") }}</span>Snippets</a>{% endif %}
+{% if user is none or user.module_visible('calendar') %}<a href="/calendar" class="nav-item {{ 'active' if request.url.path.startswith('/calendar') }}"><span class="nav-icon">{{ icon("calendar") }}</span>Kalender</a>{% endif %}
+{% if user is none or user.module_visible('search') %}<a href="/search" class="nav-item {{ 'active' if request.url.path.startswith('/search') }}"><span class="nav-icon">{{ icon("search") }}</span>Zoeken</a>{% endif %}
+{% if user is none or user.module_visible('graph') %}<a href="/graph" class="nav-item {{ 'active' if request.url.path.startswith('/graph') }}"><span class="nav-icon">{{ icon("graph") }}</span>Graph</a>{% endif %}
+{% if user is none or user.module_visible('stats') %}<a href="/stats" class="nav-item {{ 'active' if request.url.path.startswith('/stats') }}"><span class="nav-icon">{{ icon("stats") }}</span>Statistieken</a>{% endif %}
       <div class="spacer"></div>
       <a href="/account" class="nav-item {{ 'active' if request.url.path == '/account' }}">
-        <span class="nav-icon">⚙</span>Settings{% if user.using_default_password %} <span class="badge-warning">!</span>{% endif %}
+        <span class="nav-icon">{{ icon("settings") }}</span>Settings{% if user.using_default_password %} <span class="badge-warning">!</span>{% endif %}
       </a>
       <form method="post" action="/logout">
         <button type="submit" class="btn btn-secondary" style="width:100%">Uitloggen</button>
