@@ -52,6 +52,17 @@ AVAILABLE_DENSITIES = [
     ("xcompact", "Extra compact"),
 ]
 
+# (id, label). id is ook de data-accent-waarde; "theme" = de eigen kleur van het thema.
+AVAILABLE_ACCENTS = [
+    ("theme", "Van het thema"),
+    ("orange", "Oranje"),
+    ("green", "Groen"),
+    ("blue", "Blauw"),
+    ("azure", "Azuur"),
+    ("grey", "Grijs"),
+    ("tan", "Lichtbruin"),
+]
+
 # (id, label). id is ook de data-line-spacing-waarde die app.css afvangt (--line-height/--para-gap).
 AVAILABLE_LINE_SPACINGS = [
     ("minimal", "Minimaal"),
@@ -85,6 +96,18 @@ def set_theme(
         user.theme = theme
         db.commit()
     return RedirectResponse(redirect_to, status_code=303)
+
+
+@router.post("/accent")
+def set_accent(
+    accent: str = Form(...),
+    user: User = Depends(require_user),
+    db: Session = Depends(get_db),
+):
+    if accent in {accent_id for accent_id, _ in AVAILABLE_ACCENTS}:
+        user.accent_color = accent
+        db.commit()
+    return RedirectResponse("/account", status_code=303)
 
 
 @router.post("/navigation")

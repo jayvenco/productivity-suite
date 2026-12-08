@@ -135,6 +135,9 @@ Gebouwd:
   kanban-kaarten naar OpenAI (snippets niet); vectoren worden lokaal gecachet.
   **Statistieken** heeft een heatmap van aangemaakte items per dag (alles, notities, taken,
   kanban-kaarten, snippets of stickies; over 3, 6 of 12 maanden).
+  **Accentkleur** (Settings → Weergave): oranje, groen, blauw, azuur, grijs of lichtbruin, in elk
+  thema; ook de merknaam, kanban-titels, Pomodoro-timer en snelknop volgen deze kleur (standaard
+  "Van het thema").
   Tags hebben een 50% transparante vulling.
   Geselecteerde/afgevinkte rondjes (selectievakjes, taken, checklists) knipperen lichtgroen.
   Op mobiel (≤768px) toont het takenoverzicht automatisch compact: alleen de tag-banner, de titel

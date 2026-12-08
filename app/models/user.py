@@ -19,6 +19,7 @@ class User(Base):
     font_family: Mapped[str] = mapped_column(String(50), default="system")
     font_size: Mapped[int] = mapped_column(Integer, default=14)
     density: Mapped[str] = mapped_column(String(20), default="comfortable")
+    accent_color: Mapped[str] = mapped_column(String(20), default="theme")
     line_spacing: Mapped[str] = mapped_column(String(20), default="minimal")
     background: Mapped[str] = mapped_column(String(30), default="none")
     background_opacity: Mapped[int] = mapped_column(Integer, default=30)

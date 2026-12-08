@@ -44,6 +44,17 @@
     {% endfor %}
   </div>
 </div>
+<div class="field">
+  <label>Accentkleur</label>
+  <div class="theme-switcher" style="padding-left:0">
+    {% for accent_id, label in available_accents %}
+    <form method="post" action="/settings/accent">
+      <input type="hidden" name="accent" value="{{ accent_id }}">
+      <button type="submit" class="accent-swatch-{{ accent_id }}" title="{{ label }}" aria-label="{{ label }}" {% if (user.accent_color or "theme") == accent_id %}style="outline:2px solid var(--text);outline-offset:2px"{% endif %}></button>
+    </form>
+    {% endfor %}
+  </div>
+</div>
 <form method="post" action="/settings/appearance" style="max-width:360px">
   <input type="hidden" name="redirect_to" value="/account">
   <div class="field">

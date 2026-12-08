@@ -36,6 +36,7 @@ _COLUMNS_TO_ENSURE = {
         ("font_family", "VARCHAR(50) DEFAULT 'system'"),
         ("font_size", "INTEGER DEFAULT 14"),
         ("density", "VARCHAR(20) DEFAULT 'comfortable'"),
+        ("accent_color", "VARCHAR(20) DEFAULT 'theme'"),
         ("line_spacing", "VARCHAR(20) DEFAULT 'minimal'"),
         ("background", "VARCHAR(30) DEFAULT 'none'"),
         ("background_opacity", "INTEGER DEFAULT 30"),

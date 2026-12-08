@@ -19,6 +19,7 @@ from app.config import settings
 from app.database import Base, engine, get_db
 from app.models.user import User
 from app.routers.settings import (
+    AVAILABLE_ACCENTS,
     AVAILABLE_BACKGROUNDS,
     AVAILABLE_DENSITIES,
     AVAILABLE_FONT_SIZES,
@@ -58,6 +59,7 @@ def _appearance_context() -> dict:
         "available_font_sizes": AVAILABLE_FONT_SIZES,
         "available_densities": AVAILABLE_DENSITIES,
         "available_themes": AVAILABLE_THEMES,
+        "available_accents": AVAILABLE_ACCENTS,
         "available_line_spacings": AVAILABLE_LINE_SPACINGS,
         "available_backgrounds": AVAILABLE_BACKGROUNDS,
         "nav_modules": NAV_MODULES,

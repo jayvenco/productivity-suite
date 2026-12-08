@@ -282,3 +282,13 @@ def test_line_spacing_setting(logged_in_client):
         "/settings/appearance",
         data={"font_family": "system", "font_size": 14, "density": "comfortable", "line_spacing": "minimal"},
     )
+
+
+def test_accent_color_setting(logged_in_client):
+    assert 'action="/settings/accent"' in logged_in_client.get("/account").text
+    logged_in_client.post("/settings/accent", data={"accent": "azure"})
+    assert 'data-accent="azure"' in logged_in_client.get("/tasks").text
+    logged_in_client.post("/settings/accent", data={"accent": "bogus"})
+    assert 'data-accent="azure"' in logged_in_client.get("/tasks").text
+    logged_in_client.post("/settings/accent", data={"accent": "theme"})
+    assert 'data-accent="theme"' in logged_in_client.get("/tasks").text
