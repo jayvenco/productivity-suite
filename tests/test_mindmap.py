@@ -270,3 +270,40 @@ def test_mindmap_card_exposes_tag_hue_for_banner(logged_in_client):
 
     assert "--tag-hue" in card_tag("Banner-mindmap")
     assert "--tag-hue" not in card_tag("Zonder-banner-mindmap")
+
+
+def test_ai_mindmap_builds_nodes_and_edges(logged_in_client, monkeypatch):
+    import json
+
+    from app.routers import mindmap as mm
+
+    seen = []
+
+    async def fake(user, messages, **kwargs):
+        seen.append(messages)
+        return json.dumps(
+            {"center": "Webshop", "branches": [{"text": "Marketing", "children": ["SEO", "Ads"]}, {"text": "Logistiek"}]}
+        )
+
+    monkeypatch.setattr(mm, "_openai_chat_completion", fake)
+    response = logged_in_client.post(
+        "/mindmap/ai", data={"theme": "AI-testmap", "keywords": "shop, seo"}, follow_redirects=False
+    )
+    assert response.status_code == 303
+    page = logged_in_client.get(response.headers["location"]).text
+    for text in ("Webshop", "Marketing", "SEO", "Ads", "Logistiek"):
+        assert text in page
+    assert "shop, seo" in seen[0][1]["content"]
+    board_id = int(response.headers["location"].rsplit("/", 1)[-1])
+    logged_in_client.post(f"/mindmap/{board_id}/delete")
+
+
+def test_ai_mindmap_rejects_empty_theme_and_bad_answer(logged_in_client, monkeypatch):
+    from app.routers import mindmap as mm
+
+    async def bad(user, messages, **kwargs):
+        return "geen json"
+
+    monkeypatch.setattr(mm, "_openai_chat_completion", bad)
+    assert logged_in_client.post("/mindmap/ai", data={"theme": "  "}).status_code == 400
+    assert logged_in_client.post("/mindmap/ai", data={"theme": "x"}).status_code == 502

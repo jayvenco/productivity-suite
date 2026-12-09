@@ -12,6 +12,17 @@
   <button type="submit" class="btn">+ Nieuwe mindmap</button>
 </form>
 
+<details class="mindmap-ai">
+  <summary>✨ Maak een mindmap met AI</summary>
+  <form method="post" action="/mindmap/ai" class="mindmap-new-form" onsubmit="this.querySelector('button').disabled=true;this.querySelector('button').textContent='Bezig met bedenken…'">
+    <input type="text" name="theme" placeholder="Thema, bv. Een webshop starten" required maxlength="200">
+    <input type="text" name="keywords" placeholder="Kernwoorden (komma-gescheiden, optioneel)" maxlength="500">
+    <input type="text" name="tags" placeholder="Tags (komma-gescheiden)">
+    <button type="submit" class="btn">✨ Genereer</button>
+  </form>
+  <p class="muted" style="margin:4px 0 12px;font-size:12px">Alleen het thema en de kernwoorden gaan naar OpenAI (je eigen sleutel, via Account). Het resultaat is een gewone mindmap die je zelf kunt aanpassen.</p>
+</details>
+
 {% if all_tags %}
 <div class="task-tag-filter" style="margin-bottom:12px">
   <span class="task-tag-filter-label">Tags:</span>

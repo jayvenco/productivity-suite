@@ -436,6 +436,10 @@ Gebouwd:
   niks) — bij een ongeldig/beschadigd bestand krijg je een duidelijke foutmelding i.p.v. een
   kale foutpagina. Bewust een lichtgewicht, snippet-only export/import, los van de
   hele-database-backup onder Account → Backup
+- **AI-mindmap**: op de mindmaplijst vul je onder "✨ Maak een mindmap met AI" een thema en
+  (optioneel) kernwoorden in; OpenAI (je eigen sleutel) stelt hoofdtakken en subpunten voor en er
+  ontstaat een gewone, bewerkbare mindmap in een radiale opzet. Alleen thema en kernwoorden worden
+  verstuurd, en alleen als je op Genereer klikt.
 - **Mindmap**: je kunt **meerdere, losse mindmaps aanmaken en opslaan** (net als notities of
   snippets, i.p.v. één vast bord) — de lijstpagina toont ze als **preview-kaarten** (net als
   notities): naam, **beschrijving**, aantal componenten en gekleurde **tags**, met
