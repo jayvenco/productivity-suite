@@ -3840,16 +3840,16 @@ body:has(#task-ticker:not([hidden])) .main {
   bottom: 0;
   background: linear-gradient(135deg, var(--tape-a, #ffdd00) 25%, var(--tape-b, #1b1b1b) 25% 50%, var(--tape-a, #ffdd00) 50% 75%, var(--tape-b, #1b1b1b) 75%);
   background-size: 28px 28px;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.5) 55%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.5) 55%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.25) 55%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.25) 55%, transparent 100%);
   animation: daily-tape-move 1.67s linear infinite;
 }
 
 /* Lintvarianten (strepen a/b): dagtaak = geel-zwart (standaard); prioriteit zonder dagtaak = alleen
    gele strepen (de zwarte vallen weg); dagtaak én prioriteit = rood afgewisseld met geel. */
-/* Alle linten: alleen gele, onderbroken strepen (geen zwart, geen rood). */
+/* Alle linten: alleen oranje, onderbroken strepen (geen zwart, geen rood). */
 .task-card-daily::after,
-.task-card-priority::after { --tape-a: #ffdd00; --tape-b: transparent; }
+.task-card-priority::after { --tape-a: #ff7a1a; --tape-b: transparent; }
 
 @keyframes daily-tape-move {
   from { background-position-x: 0; }
