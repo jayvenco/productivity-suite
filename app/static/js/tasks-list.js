@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Op brede schermen staat de lijst links en de inhoud van de gekozen taak rechts; daar kiest
   // een klik op de kaart de taak (dubbelklik = bewerken). Op smalle schermen opent een klik
   // zoals voorheen direct de bewerkpagina.
-  const split = window.matchMedia("(min-width: 820px)");
+  const split = window.matchMedia("(min-width: 700px)");
   const SELECTED_KEY = "tasks-selected";
 
   const pane = document.querySelector(".task-preview");
