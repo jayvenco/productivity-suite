@@ -4959,7 +4959,7 @@ ul.rt-checklist > li[data-checked]::before { top: 2px; }
 /* Takenpagina, brede schermen: links de takenlijst, rechts de inhoud van de gekozen taak. */
 .task-preview { display: none; }
 
-@media (min-width: 1100px) {
+@media (min-width: 820px) {
   .task-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
   .task-split-list { min-width: 0; grid-column: 1; grid-row: 1; }
   .task-split-list .task-columns { grid-template-columns: minmax(0, 1fr); }
@@ -4988,4 +4988,10 @@ ul.rt-checklist > li[data-checked]::before { top: 2px; }
   .task-preview-body img, .task-preview-body table { max-width: 100%; }
   .task-preview-body pre { overflow-x: auto; }
   .task-preview-empty { color: var(--text-muted); }
+}
+
+/* Smallere vensters: in de linkerhelft alleen titel en knoppen, de rest staat rechts. */
+@media (min-width: 820px) and (max-width: 1249px) {
+  .task-split-list .task-card-preview,
+  .task-split-list .task-card-meta-end .tag { display: none; }
 }

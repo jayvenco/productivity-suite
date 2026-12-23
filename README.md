@@ -197,7 +197,7 @@ Gebouwd:
   staan taken standaard automatisch onder elkaar per tag (onder de eerste tag, alfabetisch,
   dus een taak met meerdere tags staat maar één keer; taken zonder tag onderaan). "Groeperen
   op: Geen" geeft platte lijsten per kolom. Op smalle schermen staan de kolommen onder elkaar.
-- **Voorbeeld naast de takenlijst** (schermen vanaf 1100px breed): links de takenlijst (Dagtaken
+- **Voorbeeld naast de takenlijst** (schermen vanaf 820px breed): links de takenlijst (Dagtaken
   boven Overig), rechts de volledige inhoud van de gekozen taak met status, deadline, tags en de
   knoppen Bewerken en Pomodoro. Klik = tonen, dubbelklik = bewerken. Op smallere schermen opent een
   klik direct de bewerkpagina.
