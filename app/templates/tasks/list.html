@@ -91,6 +91,8 @@
   </form>
 </details>
 
+<div class="task-split">
+<div class="task-split-list">
 <div class="task-columns">
   {% for column in columns %}
   <section class="task-column">
@@ -125,5 +127,10 @@
   {% for task in done_tasks %}{{ task_card(task, sort, group_by, active_tags, active_status) }}{% endfor %}
 </div>
 {% endif %}
+</div>
+<aside class="task-preview" aria-live="polite" aria-label="Voorbeeld van de taak">
+  <p class="task-preview-empty">Klik op een taak om de inhoud hier te zien.</p>
+</aside>
+</div>
 <script src="{{ static_url('js/tasks-list.js') }}"></script>
 {% endblock %}

@@ -4955,3 +4955,37 @@ ul.rt-checklist > li[data-checked]::before { top: 2px; }
 .ai-panel-hint { color: var(--text-muted); font-size: 12px; margin: 8px 0; }
 .ai-panel-preview { border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; margin-bottom: 10px; max-height: 40vh; overflow: auto; }
 .rich-toolbar button[data-cmd="ai"] { font-weight: 600; white-space: nowrap; }
+
+/* Takenpagina, brede schermen: links de takenlijst, rechts de inhoud van de gekozen taak. */
+.task-preview { display: none; }
+
+@media (min-width: 1100px) {
+  .task-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+  .task-split-list { min-width: 0; grid-column: 1; grid-row: 1; }
+  .task-split-list .task-columns { grid-template-columns: minmax(0, 1fr); }
+  .task-split-list .task-card { cursor: pointer; }
+  .task-card-selected { outline: 2px solid var(--brand, var(--accent)); outline-offset: -2px; }
+  .task-preview {
+    display: block;
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: 16px;
+    max-height: calc(100vh - 90px);
+    overflow: auto;
+    min-width: 0;
+    padding: 16px 20px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .task-preview-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .task-preview-head h3 { margin: 0; font-size: 18px; overflow-wrap: anywhere; min-width: 0; }
+  .task-preview-actions { display: flex; gap: 8px; }
+  .task-preview-actions a.btn { text-decoration: none; }
+  .task-preview-meta { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 8px 0 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); font-size: 12px; color: var(--text-muted); }
+  .task-preview-body { overflow-wrap: anywhere; }
+  .task-preview-body img, .task-preview-body table { max-width: 100%; }
+  .task-preview-body pre { overflow-x: auto; }
+  .task-preview-empty { color: var(--text-muted); }
+}

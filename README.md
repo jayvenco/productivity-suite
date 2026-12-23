@@ -197,6 +197,10 @@ Gebouwd:
   staan taken standaard automatisch onder elkaar per tag (onder de eerste tag, alfabetisch,
   dus een taak met meerdere tags staat maar één keer; taken zonder tag onderaan). "Groeperen
   op: Geen" geeft platte lijsten per kolom. Op smalle schermen staan de kolommen onder elkaar.
+- **Voorbeeld naast de takenlijst** (schermen vanaf 1100px breed): links de takenlijst (Dagtaken
+  boven Overig), rechts de volledige inhoud van de gekozen taak met status, deadline, tags en de
+  knoppen Bewerken en Pomodoro. Klik = tonen, dubbelklik = bewerken. Op smallere schermen opent een
+  klik direct de bewerkpagina.
 - **Kanban: kolombreedte aanpasbaar**: sleep de rechterrand van een kolom; de breedte wordt
   per kolom in `localStorage` onthouden, dubbelklik op de greep zet 'm terug naar standaard.
 - **Dagtaken vallen op**: een taak met "Dagtaak" aangevinkt heeft een magenta titel, een

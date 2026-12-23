@@ -1,0 +1,20 @@
+  <article class="task-preview-item">
+    <header class="task-preview-head">
+      <h3>{% if task.priority %}<span class="priority-star" title="Prioriteit">★</span> {% endif %}{{ task.title }}</h3>
+      <div class="task-preview-actions">
+        {% if task.status.value != 'done' %}<button type="button" class="btn btn-secondary pomodoro-focus-btn" data-task-id="{{ task.id }}" data-task-title="{{ task.title }}">▶ Pomodoro</button>{% endif %}
+        <a class="btn" href="/tasks/{{ task.id }}/edit">Bewerken</a>
+      </div>
+    </header>
+    <div class="task-preview-meta">
+      <span>{{ {'todo': 'Te doen', 'in_progress': 'Bezig', 'done': 'Afgerond'}[task.status.value] }}</span>
+      {% if task.daily_task %}<span>Dagtaak</span>{% endif %}
+      {% if task.deadline %}<span class="{{ 'badge-danger' if task.deadline_overdue else 'badge-warning' if task.deadline_warning else '' }}">Deadline {{ task.deadline.strftime('%d-%m-%Y') }}</span>{% endif %}
+      <span>Aangemaakt {{ task.created_at.strftime('%d-%m-%Y') }}</span>
+      <span>Gewijzigd {{ task.updated_at.strftime('%d-%m-%Y') }}</span>
+      {% for tag in task.tags %}<a class="tag" style="{{ tag.badge_style }}" href="/tasks?tags={{ tag.name|urlencode }}">{{ tag.name }}</a>{% endfor %}
+    </div>
+    <div class="task-preview-body">
+      {% if task.description %}{{ task.description|rich_html|safe }}{% else %}<p class="task-preview-empty">Geen beschrijving.</p>{% endif %}
+    </div>
+  </article>

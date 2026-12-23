@@ -531,3 +531,17 @@ def test_done_tasks_are_grouped_below_divider(logged_in_client):
     assert "task-done-divider" in page
     divider = page.index("task-done-divider")
     assert page.index("Nog open XYZ") < divider < page.index("Klaar ABC")
+
+
+def test_task_preview_shows_full_sanitized_description(logged_in_client):
+    logged_in_client.post(
+        "/tasks",
+        data={"title": "Preview-taak", "description": "<p>Begin en een heel lang einde-van-de-preview</p><script>x()</script>"},
+    )
+    listing = logged_in_client.get("/tasks").text
+    assert 'class="task-preview"' in listing
+    task_id = re.findall(r'href="/tasks/(\d+)/edit"', listing[: listing.rindex("Preview-taak")])[-1]
+    preview = logged_in_client.get(f"/tasks/{task_id}/preview").text
+    assert "einde-van-de-preview" in preview and "<script>" not in preview
+    logged_in_client.post(f"/tasks/{task_id}/delete")
+    assert logged_in_client.get(f"/tasks/{task_id}/preview").status_code == 404

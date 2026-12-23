@@ -169,6 +169,13 @@ def list_tasks(
     )
 
 
+@router.get("/{task_id}/preview")
+def task_preview(task_id: int, request: Request, user: User = Depends(require_user), db: Session = Depends(get_db)):
+    """HTML-fragment voor het paneel rechts op de takenpagina."""
+    task = _get_task_or_404(db, task_id, user.id)
+    return templates.TemplateResponse(request, "tasks/preview.html", {"task": task})
+
+
 @router.get("/archive")
 def archived_tasks(request: Request, user: User = Depends(require_user), db: Session = Depends(get_db)):
     _archive_and_purge_tasks(db, user.id)

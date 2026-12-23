@@ -48,11 +48,59 @@ document.addEventListener("DOMContentLoaded", () => {
     applyCollapsed(name, isCollapsed);
   });
 
-  // Hele taakkaart is klikbaar om te bewerken (behalve de checkbox, tags en
-  // de verwijder-knop, die hun eigen gedrag hebben) -- zelfde patroon als
-  // de notitie-/snippet-kaarten.
+  // Op brede schermen staat de lijst links en de inhoud van de gekozen taak rechts; daar kiest
+  // een klik op de kaart de taak (dubbelklik = bewerken). Op smalle schermen opent een klik
+  // zoals voorheen direct de bewerkpagina.
+  const split = window.matchMedia("(min-width: 1100px)");
+  const SELECTED_KEY = "tasks-selected";
+
+  const pane = document.querySelector(".task-preview");
+  const idOf = (card) => card.dataset.href.split("/")[2];
+  let wanted = null;
+
+  async function select(card) {
+    const id = idOf(card);
+    wanted = id;
+    document.querySelectorAll(".task-card").forEach((el) => {
+      el.classList.toggle("task-card-selected", el === card);
+    });
+    try { sessionStorage.setItem(SELECTED_KEY, id); } catch { /* niet erg */ }
+    let body = '<p class="task-preview-empty">Kon de taak niet laden.</p>';
+    try {
+      const response = await fetch(`/tasks/${id}/preview`);
+      if (response.ok && !response.redirected) body = await response.text();
+    } catch { /* melding hierboven */ }
+    if (wanted !== id) return; // inmiddels een andere taak gekozen
+    pane.innerHTML = body; // servergerenderd en opgeschoond
+    pane.scrollTop = 0;
+  }
+
+  if (split.matches && pane) {
+    let previous = null;
+    try { previous = sessionStorage.getItem(SELECTED_KEY); } catch { /* niet erg */ }
+    const cards = [...document.querySelectorAll(".task-card")];
+    const start = cards.find((card) => idOf(card) === previous) || cards[0];
+    if (start) select(start);
+  }
+
+  // Hele taakkaart is klikbaar (behalve de checkbox, tags en de knoppen, die hun eigen
+  // gedrag hebben) -- zelfde patroon als de notitie-/snippet-kaarten.
   document.addEventListener("click", (event) => {
-    if (event.target.closest("input, button, a, form")) return;
+    const title = event.target.closest(".task-card-title-link");
+    if (!title && event.target.closest("input, button, a, form")) return;
+    const card = event.target.closest(".task-card");
+    if (!card) return;
+    if (!split.matches) {
+      if (!title) window.location = card.dataset.href;
+      return;
+    }
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return; // bv. openen in nieuw tabblad
+    event.preventDefault();
+    select(card);
+  });
+
+  document.addEventListener("dblclick", (event) => {
+    if (event.target.closest("input, button, form")) return;
     const card = event.target.closest(".task-card");
     if (card) window.location = card.dataset.href;
   });
