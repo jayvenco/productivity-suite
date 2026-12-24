@@ -197,6 +197,12 @@ Gebouwd:
   staan taken standaard automatisch onder elkaar per tag (onder de eerste tag, alfabetisch,
   dus een taak met meerdere tags staat maar één keer; taken zonder tag onderaan). "Groeperen
   op: Geen" geeft platte lijsten per kolom. Op smalle schermen staan de kolommen onder elkaar.
+- **Link slepen → notitie of taak**: sleep een weblink op de pagina Notities of Taken (of op
+  dat menu-item). Er ontstaat een notitie resp. taak met de titel van de webpagina, een korte
+  samenvatting, de link en automatisch de tag `web`. Met een OpenAI-sleutel schrijft AI de
+  samenvatting (de paginatekst gaat dan naar OpenAI); zonder sleutel wordt de omschrijving van de
+  pagina gebruikt. Pagina's op het eigen netwerk worden niet opgehaald (alleen de link wordt
+  bewaard). Slepen werkt met een muis, niet op een telefoon.
 - **Voorbeeld naast de takenlijst** (schermen vanaf 700px breed): links de takenlijst (Dagtaken
   boven Overig), rechts de volledige inhoud van de gekozen taak met status, deadline, tags en de
   knoppen Bewerken en Pomodoro. Klik = tonen, dubbelklik = bewerken. Op smallere schermen opent een

@@ -4995,3 +4995,14 @@ ul.rt-checklist > li[data-checked]::before { top: 2px; }
   .task-split-list .task-card-preview,
   .task-split-list .task-card-meta-end .tag { display: none; }
 }
+
+/* Link slepen naar Notities/Taken */
+.main.link-drop-over { outline: 2px dashed var(--accent); outline-offset: -6px; }
+.nav-item.link-drop-over { outline: 2px dashed var(--accent); outline-offset: -2px; }
+.link-drop-toast {
+  position: fixed; left: 50%; bottom: 56px; transform: translateX(-50%); z-index: 1000;
+  max-width: min(520px, calc(100vw - 32px)); padding: 10px 16px; border-radius: 10px;
+  background: var(--bg-elevated); color: var(--text); border: 1px solid var(--accent);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3); font-size: 13px; overflow-wrap: anywhere;
+}
+.link-drop-toast[hidden] { display: none; }

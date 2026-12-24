@@ -14,6 +14,7 @@ from app.routers import (
     api,
     auth,
     calendar,
+    clip,
     graph,
     inbox,
     kanban,
@@ -57,6 +58,7 @@ app.include_router(auth.router)
 app.include_router(account.router)
 app.include_router(ai.router)
 app.include_router(tasks.router)
+app.include_router(clip.router)
 app.include_router(kanban.router)
 app.include_router(mindmap.router)
 app.include_router(note_templates.router)  # vóór notes: literal paden eerst
