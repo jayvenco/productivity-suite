@@ -10,6 +10,12 @@
 </div>
 
 <div class="notes-toolbar">
+  <div class="notes-size-controls" id="notes-size-controls">
+    <label>Breedte <input type="range" data-size="w" min="150" max="520" step="10" value="210"></label>
+    <label>Hoogte <input type="range" data-size="h" min="30" max="480" step="10" value="90"></label>
+    <label>Afstand <input type="range" data-size="gap" min="0" max="40" step="2" value="8"></label>
+    <button type="button" class="btn btn-secondary" id="notes-size-reset">Standaard</button>
+  </div>
   <div class="notes-view-toggle" id="notes-view-toggle" role="group" aria-label="Weergave">
     <button type="button" class="notes-view-btn" data-view="grid" title="Raster">▦ Raster</button>
     <button type="button" class="notes-view-btn" data-view="list" title="Lijst">☰ Lijst</button>

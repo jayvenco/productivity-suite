@@ -43,6 +43,49 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     applyView(savedView);
 
+    // Blokgrootte en afstand van het raster: CSS-variabelen, per apparaat onthouden.
+    const SIZE_STORAGE_KEY = "notes-grid-size";
+    const controls = document.getElementById("notes-size-controls");
+    const sliders = controls.querySelectorAll("input[data-size]");
+    let sizes = {};
+    try {
+      sizes = JSON.parse(localStorage.getItem(SIZE_STORAGE_KEY)) || {};
+    } catch (err) {
+      // Geen (geldige) opgeslagen waarden: standaardmaten.
+    }
+
+    function applySizes() {
+      sliders.forEach((slider) => {
+        const name = slider.dataset.size;
+        const value = sizes[name];
+        slider.value = value ?? slider.defaultValue;
+        if (value === undefined) grid.style.removeProperty(`--note-${name}`);
+        else grid.style.setProperty(`--note-${name}`, `${value}px`);
+      });
+    }
+
+    function saveSizes() {
+      try {
+        localStorage.setItem(SIZE_STORAGE_KEY, JSON.stringify(sizes));
+      } catch (err) {
+        // Zie hierboven.
+      }
+    }
+
+    applySizes();
+    controls.addEventListener("input", (event) => {
+      const name = event.target.dataset.size;
+      if (!name) return;
+      sizes[name] = Number(event.target.value);
+      applySizes();
+      saveSizes();
+    });
+    document.getElementById("notes-size-reset").addEventListener("click", () => {
+      sizes = {};
+      applySizes();
+      saveSizes();
+    });
+
     toggle.addEventListener("click", (event) => {
       const btn = event.target.closest(".notes-view-btn");
       if (!btn) return;

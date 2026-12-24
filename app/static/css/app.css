@@ -5006,3 +5006,21 @@ ul.rt-checklist > li[data-checked]::before { top: 2px; }
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3); font-size: 13px; overflow-wrap: anywhere;
 }
 .link-drop-toast[hidden] { display: none; }
+
+/* Notitieraster: zelf instelbare blokbreedte, -hoogte en tussenruimte (zie notes-list.js). */
+#notes-grid:not(.view-list) {
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--note-w, 210px), 100%), 1fr));
+  gap: var(--note-gap, 8px);
+}
+#notes-grid:not(.view-list) .note-card-preview {
+  height: var(--note-h, auto);
+  max-height: var(--note-h, 90px);
+}
+.notes-size-controls {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px;
+  margin-right: auto; font-size: 12px; color: var(--text-muted);
+}
+.notes-size-controls label { display: flex; align-items: center; gap: 6px; margin: 0; }
+.notes-size-controls input[type="range"] { width: 100px; padding: 0; accent-color: var(--accent); }
+.notes-size-controls .btn { padding: 3px 8px; font-size: 12px; }
+body:has(#notes-grid.view-list) .notes-size-controls { visibility: hidden; }

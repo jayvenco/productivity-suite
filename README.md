@@ -197,6 +197,9 @@ Gebouwd:
   staan taken standaard automatisch onder elkaar per tag (onder de eerste tag, alfabetisch,
   dus een taak met meerdere tags staat maar één keer; taken zonder tag onderaan). "Groeperen
   op: Geen" geeft platte lijsten per kolom. Op smalle schermen staan de kolommen onder elkaar.
+- **Notitieraster aanpasbaar**: boven de notities staan schuifjes voor **breedte** en **hoogte**
+  van de blokken en de **afstand** ertussen. De keuze wordt per apparaat onthouden; **Standaard**
+  zet alles terug. In de lijstweergave zijn ze verborgen.
 - **Link slepen → notitie of taak**: sleep een weblink op de pagina Notities of Taken (of op
   dat menu-item). Er ontstaat een notitie resp. taak met de titel van de webpagina, een korte
   samenvatting, de link en automatisch de tag `web`. Met een OpenAI-sleutel schrijft AI de
