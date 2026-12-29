@@ -197,6 +197,13 @@ Gebouwd:
   staan taken standaard automatisch onder elkaar per tag (onder de eerste tag, alfabetisch,
   dus een taak met meerdere tags staat maar één keer; taken zonder tag onderaan). "Groeperen
   op: Geen" geeft platte lijsten per kolom. Op smalle schermen staan de kolommen onder elkaar.
+- **Herinneringen** (Kalender → ⏰ Herinneringen): titel, datum, tijd, toelichting en herhaling
+  (dag, week, maand, jaar). Ze staan op de kalender, geven een **popup** in de app (Gezien, of
+  uitstellen met 10 minuten of 1 uur) en sturen op verzoek een **mail**. De popup verschijnt
+  zolang de app in een tabblad open staat; de mail gaat ook als de browser dicht is, mits de
+  container draait. Mail instellen: Settings → Herinneringsmail, met je Gmail-adres en een
+  [app-wachtwoord](https://myaccount.google.com/apppasswords) (vereist verificatie in twee
+  stappen). Het app-wachtwoord staat in je eigen database en dus ook in de back-ups.
 - **Notitieraster aanpasbaar**: boven de notities staan schuifjes voor **breedte** en **hoogte**
   van de blokken en de **afstand** ertussen. De keuze wordt per apparaat onthouden; **Standaard**
   zet alles terug. In de lijstweergave zijn ze verborgen.

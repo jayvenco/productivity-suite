@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Herinneringen - Productivity Suite{% endblock %}
+{% block content %}
+<div class="toolbar">
+  <h2 style="margin:0">Herinneringen</h2>
+  <a href="/calendar" class="btn btn-secondary">Naar de kalender</a>
+</div>
+
+{% if not mail_ready %}
+<p class="reminder-note">Mail is nog niet ingesteld. De popup en de kalender werken al;
+  <a href="/account#reminder-mail">stel hier je Gmail in</a> voor een mail.</p>
+{% endif %}
+{% if error %}<p class="badge-danger">{{ error }}</p>{% endif %}
+
+<form method="post" action="{{ '/reminders/' ~ item.id if item else '/reminders' }}" class="reminder-form">
+  <input type="hidden" name="tz" id="reminder-tz">
+  <div class="field">
+    <label for="title">Waaraan wil je herinnerd worden?</label>
+    <input type="text" id="title" name="title" required maxlength="200" value="{{ item.title if item else '' }}">
+  </div>
+  <div class="reminder-when">
+    <div class="field"><label for="on">Datum</label>
+      <input type="date" id="on" name="on" required value="{{ item.due_local.date().isoformat() if item else default_date }}"></div>
+    <div class="field"><label for="at">Tijd</label>
+      <input type="time" id="at" name="at" required value="{{ item.due_local.strftime('%H:%M') if item else '09:00' }}"></div>
+    <div class="field"><label for="repeat">Herhaling</label>
+      <select id="repeat" name="repeat">
+        {% for value, label in repeat_labels.items() %}
+        <option value="{{ value }}" {{ 'selected' if item and item.repeat == value }}>{{ label }}</option>
+        {% endfor %}
+      </select></div>
+  </div>
+  <div class="field">
+    <label for="message">Toelichting (optioneel)</label>
+    <textarea id="message" name="message" rows="3">{{ item.message if item else '' }}</textarea>
+  </div>
+  <label class="reminder-check">
+    <input type="checkbox" name="send_email" value="true" {{ 'checked' if not item or item.send_email }}> Ook per mail
+  </label>
+  <button type="submit" class="btn">{{ 'Opslaan' if item else 'Herinnering toevoegen' }}</button>
+  {% if item %}<a href="/reminders" class="btn btn-secondary">Annuleren</a>{% endif %}
+</form>
+
+<ul class="reminder-list">
+  {% for r in reminders %}
+  <li class="{{ 'reminder-done' if not r.next_utc and not r.snooze_utc }}">
+    <div>
+      <a href="/reminders?edit={{ r.id }}">{{ r.title }}</a>
+      <span class="reminder-meta">{{ r.due_local.strftime('%d-%m-%Y %H:%M') }}
+        {% if r.repeat != 'none' %} · ↻ {{ repeat_labels[r.repeat]|lower }}{% endif %}
+        {% if r.send_email %} · ✉{% endif %}
+        {% if not r.next_utc and not r.snooze_utc %} · afgelopen{% endif %}</span>
+      {% if r.mail_error %}<span class="badge-danger">{{ r.mail_error }}</span>{% endif %}
+    </div>
+    <form method="post" action="/reminders/{{ r.id }}/delete" onsubmit="return confirm('Herinnering verwijderen?')">
+      <button type="submit" class="btn btn-danger btn-sm">Verwijder</button>
+    </form>
+  </li>
+  {% else %}
+  <li>Nog geen herinneringen.</li>
+  {% endfor %}
+</ul>
+<script>document.getElementById("reminder-tz").value = Intl.DateTimeFormat().resolvedOptions().timeZone || "";</script>
+{% endblock %}

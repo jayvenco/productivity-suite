@@ -12,9 +12,11 @@ from app.database import get_db
 from app.models.calendar_event import CalendarEvent
 from app.models.kanban import KanbanBoard, KanbanCard
 from app.models.note import Note
+from app.models.reminder import Reminder
 from app.models.task import Task, TaskStatus
 from app.models.user import User
 from app.services.calendar_grid import DUTCH_MONTHS, DUTCH_WEEKDAYS, add_months, month_weeks, week_dates
+from app.services.reminders import dates_between
 from app.services.recurrence import RECURRENCE_LABELS, next_occurrence, occurrences
 from app.services.tags import resolve_tags
 from app.templating import templates
@@ -86,6 +88,16 @@ def _items_by_date(
     return tasks_by_date, events_by_date
 
 
+def _reminders_by_date(days: list[date], user_id: int, db: Session) -> dict[date, list[Reminder]]:
+    result: dict[date, list[Reminder]] = {}
+    for item in db.query(Reminder).filter(Reminder.user_id == user_id).all():
+        for day in dates_between(item, days[0], days[-1]):
+            result.setdefault(day, []).append(item)
+    for items in result.values():
+        items.sort(key=lambda r: r.due_local.time())
+    return result
+
+
 def _overview(user_id: int, db: Session) -> dict:
     """Snel overzicht onder de kalender: waar loopt het nu op, zonder apart naar
     Taken/Notities/Kanban te hoeven navigeren. Bewust klein gehouden (top 3 per
@@ -148,7 +160,7 @@ def _marked_dates(days: list[date], user_id: int, db: Session) -> set[date]:
         for event in db.query(CalendarEvent).filter(_events_in_range(user_id, start, end)).all()
         for occurrence in occurrences(event.event_date, event.recurrence, event.recurrence_until, start, end)
     }
-    return task_dates | event_dates
+    return task_dates | event_dates | set(_reminders_by_date(days, user_id, db))
 
 
 @router.get("/widget")
@@ -240,6 +252,7 @@ def calendar_view(
             "current_month": current_month,
             "tasks_by_date": tasks_by_date,
             "events_by_date": events_by_date,
+            "reminders_by_date": _reminders_by_date(days, user.id, db),
             "day_labels": DUTCH_WEEKDAYS,
             **overview,
         },

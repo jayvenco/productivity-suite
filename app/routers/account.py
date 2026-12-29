@@ -188,6 +188,30 @@ def clear_openai_key(user: User = Depends(require_user), db: Session = Depends(g
     return RedirectResponse("/account", status_code=303)
 
 
+@router.post("/reminder-mail")
+def save_reminder_mail(
+    smtp_user: str = Form(...),
+    smtp_password: str = Form(""),
+    reminder_email: str = Form(""),
+    user: User = Depends(require_user),
+    db: Session = Depends(get_db),
+):
+    user.smtp_user = smtp_user.strip()
+    password = "".join(smtp_password.split())  # Google toont het app-wachtwoord met spaties
+    if password:
+        user.smtp_password = password
+    user.reminder_email = reminder_email.strip() or None
+    db.commit()
+    return RedirectResponse("/account#reminder-mail", status_code=303)
+
+
+@router.post("/reminder-mail/clear")
+def clear_reminder_mail(user: User = Depends(require_user), db: Session = Depends(get_db)):
+    user.smtp_user = user.smtp_password = user.reminder_email = None
+    db.commit()
+    return RedirectResponse("/account#reminder-mail", status_code=303)
+
+
 @router.post("/openai-key/test")
 async def test_openai_key(openai_api_key: str = Form(""), user: User = Depends(require_user)) -> dict:
     """Test de sleutel die in het formulierveld staat (nog niet per se opgeslagen) tegen

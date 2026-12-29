@@ -14,6 +14,7 @@
       <a href="/calendar" class="btn {{ 'btn-secondary' if view != 'month' }}">Maand</a>
       <a href="/calendar?view=week&day={{ today.isoformat() }}" class="btn {{ 'btn-secondary' if view != 'week' }}">Week</a>
     </div>
+    <a href="/reminders" class="btn btn-secondary">⏰ Herinneringen</a>
     <a href="/calendar/events/new?on={{ today.isoformat() }}" class="btn">+ Afspraak</a>
   </div>
 </div>
@@ -31,6 +32,10 @@
         <a href="/calendar/events/new?on={{ day.isoformat() }}" class="calendar-day-add" title="Afspraak toevoegen">+</a>
       </div>
       <div class="calendar-day-items">
+        {% for r in reminders_by_date.get(day, []) %}
+        <a href="/reminders?edit={{ r.id }}" class="calendar-item calendar-item-reminder"
+           title="Herinnering: {{ r.title }}">⏰ {{ r.due_local.strftime('%H:%M') }} {{ r.title }}</a>
+        {% endfor %}
         {% for task in tasks_by_date.get(day, []) %}
         <a href="/tasks/{{ task.id }}/edit"
            class="calendar-item calendar-item-task {{ 'calendar-item-done' if task.status.value == 'done' }}"

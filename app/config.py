@@ -60,6 +60,9 @@ class Settings(BaseSettings):
     snippets_git_branch: str = "main"
     snippets_git_auto: bool = False  # dagelijks automatisch pushen
 
+    # Achtergrondtaak die herinneringen laat afgaan (app/services/reminders.py).
+    reminders_enabled: bool = True
+
     pomodoro_work_minutes: int = 25
     pomodoro_break_minutes: int = 5
 

@@ -202,6 +202,45 @@
 </form>
 {% endif %}
 
+<h2 style="margin-top:28px" id="reminder-mail">Herinneringsmail (Gmail)</h2>
+<p style="color:var(--text-muted);font-size:12px;max-width:480px">
+  Gmail weigert je gewone wachtwoord. Maak een <b>app-wachtwoord</b> aan op
+  <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener">myaccount.google.com/apppasswords</a>
+  (hiervoor moet verificatie in twee stappen aanstaan). Het wordt in je eigen database bewaard
+  en zit dus ook in je back-ups.
+</p>
+<form method="post" action="/account/reminder-mail" style="max-width:420px">
+  <div class="field">
+    <label for="smtp_user">Gmail-adres (afzender)</label>
+    <input type="email" id="smtp_user" name="smtp_user" required value="{{ user.smtp_user or '' }}">
+  </div>
+  <div class="field">
+    <label for="smtp_password">App-wachtwoord{% if user.smtp_password %} (ingesteld; leeg = behouden){% endif %}</label>
+    <input type="password" id="smtp_password" name="smtp_password" autocomplete="new-password">
+  </div>
+  <div class="field">
+    <label for="reminder_email">Mail sturen naar (leeg = hetzelfde adres)</label>
+    <input type="email" id="reminder_email" name="reminder_email" value="{{ user.reminder_email or '' }}">
+  </div>
+  <button type="submit" class="btn">Opslaan</button>
+  <button type="button" class="btn btn-secondary" id="reminder-mail-test">Testmail sturen</button>
+</form>
+<p id="reminder-mail-result" style="font-size:12px;margin-top:6px"></p>
+{% if user.smtp_password %}
+<form method="post" action="/account/reminder-mail/clear" style="display:inline" onsubmit="return confirm('Mailinstellingen wissen?')">
+  <button type="submit" class="btn btn-danger">Mailinstellingen wissen</button>
+</form>
+{% endif %}
+<script>
+  document.getElementById("reminder-mail-test").addEventListener("click", async () => {
+    const out = document.getElementById("reminder-mail-result");
+    out.textContent = "Versturen…";
+    const response = await fetch("/reminders/test-mail", { method: "POST" });
+    const data = await response.json().catch(() => ({}));
+    out.textContent = response.ok ? "Testmail verstuurd." : data.detail || "Versturen mislukt.";
+  });
+</script>
+
 <h2 style="margin-top:28px" id="backup">Backup</h2>
 <p style="color:var(--text-muted);font-size:12px;max-width:480px">
   Exporteert/importeert de hele database (taken, kanban, notities, snippets, kalender,

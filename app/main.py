@@ -23,6 +23,7 @@ from app.routers import (
     notes,
     pwa,
     pomodoro,
+    reminders,
     scratchpad,
     search,
     settings as settings_router,
@@ -36,6 +37,7 @@ from app.services.backup import start_backup_scheduler
 from app.services.snippet_git import start_auto_push
 from app.services.note_templates import seed_builtin_templates
 from app.services.migrate import run_lightweight_migrations
+from app.services.reminders import start_reminder_scheduler
 from app.services.seed import seed_default_user_and_board
 from app.services.tags import backfill_tag_colors
 
@@ -49,6 +51,7 @@ with SessionLocal() as db:
 
 start_backup_scheduler()
 start_auto_push()
+start_reminder_scheduler()
 
 app = FastAPI(title=settings.app_name)
 app.mount("/static", StaticFiles(directory=str(BASE_DIR / "app" / "static")), name="static")
@@ -64,6 +67,7 @@ app.include_router(mindmap.router)
 app.include_router(note_templates.router)  # vóór notes: literal paden eerst
 app.include_router(notes.router)
 app.include_router(calendar.router)
+app.include_router(reminders.router)
 app.include_router(graph.router)
 app.include_router(pomodoro.router)
 app.include_router(inbox.router)
