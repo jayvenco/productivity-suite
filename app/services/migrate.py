@@ -44,6 +44,7 @@ _COLUMNS_TO_ENSURE = {
         ("openai_api_key", "VARCHAR(255)"),
         ("whisper_service_url", "VARCHAR(255)"),
         ("whisper_model", "VARCHAR(100)"),
+        ("cursor_style", "VARCHAR(10) DEFAULT 'default'"),
         ("smtp_user", "VARCHAR(255)"),
         ("smtp_password", "VARCHAR(255)"),
         ("reminder_email", "VARCHAR(255)"),

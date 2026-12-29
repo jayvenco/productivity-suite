@@ -90,6 +90,13 @@
     </select>
   </div>
   <div class="field">
+    <label for="cursor_style">Cursor</label>
+    <select id="cursor_style" name="cursor_style">
+      <option value="default" {{ "selected" if user.cursor_style != "block" }}>Standaard (streepje)</option>
+      <option value="block" {{ "selected" if user.cursor_style == "block" }}>Blok / terminal (knipperend)</option>
+    </select>
+  </div>
+  <div class="field">
     <label for="background">Achtergrond</label>
     <select id="background" name="background">
       {% for bg_id, label in available_backgrounds %}

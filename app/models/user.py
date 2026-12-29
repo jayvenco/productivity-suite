@@ -21,6 +21,7 @@ class User(Base):
     density: Mapped[str] = mapped_column(String(20), default="comfortable")
     accent_color: Mapped[str] = mapped_column(String(20), default="theme")
     line_spacing: Mapped[str] = mapped_column(String(20), default="minimal")
+    cursor_style: Mapped[str] = mapped_column(String(10), default="default")
     background: Mapped[str] = mapped_column(String(30), default="none")
     background_opacity: Mapped[int] = mapped_column(Integer, default=30)
     # True zolang het wachtwoord nog het seed-standaardwachtwoord is -- stuurt de

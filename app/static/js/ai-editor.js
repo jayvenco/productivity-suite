@@ -50,6 +50,11 @@ window.RichAI = (() => {
       images.push(img.cloneNode());
       img.replaceWith(`[[AFBEELDING-${images.length}]]`);
     });
+    // Diagrammen gaan ook niet naar de AI: zelfde behandeling als afbeeldingen.
+    box.querySelectorAll("pre.mermaid").forEach((pre) => {
+      images.push(pre.cloneNode(true));
+      pre.replaceWith(`[[AFBEELDING-${images.length}]]`);
+    });
     return { html: box.innerHTML, empty: !box.textContent.trim(), images };
   }
 

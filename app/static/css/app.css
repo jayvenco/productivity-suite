@@ -5044,3 +5044,28 @@ body:has(#notes-grid.view-list) .notes-size-controls { visibility: hidden; }
 .reminder-popup-when, .reminder-popup-message { font-size: 12px; color: var(--text-muted); white-space: pre-wrap; }
 .reminder-popup-title { font-weight: 600; margin: 2px 0; }
 .reminder-popup-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+
+/* Mermaid-diagrammen */
+.mermaid-diagram { margin: 6px 0; overflow-x: auto; }
+.mermaid-diagram svg, .mermaid-preview svg, .mermaid-dialog-preview svg { max-width: 100%; height: auto; }
+.mermaid-error { font-size: 12px; color: var(--danger); }
+.rich-editor pre.mermaid { border: 1px dashed var(--accent); border-radius: 6px; padding: 8px; cursor: pointer; white-space: pre-wrap; font-size: 12px; user-select: none; }
+.mermaid-preview:empty { display: none; }
+.mermaid-preview > div { margin-top: 8px; padding: 8px; border: 1px solid var(--border); border-radius: 8px; overflow-x: auto; cursor: pointer; }
+.mermaid-dialog { width: min(720px, calc(100vw - 24px)); max-height: calc(100vh - 24px); background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+.mermaid-dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
+.mermaid-dialog textarea { font-family: var(--font-mono, monospace); font-size: 13px; }
+.mermaid-dialog-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0; }
+.mermaid-examples { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-left: auto; font-size: 12px; color: var(--text-muted); }
+.mermaid-dialog-preview { min-height: 60px; overflow: auto; text-align: center; }
+
+/* Blokcursor (Settings → Weergave → Cursor) */
+:root[data-cursor="block"] :is(input, textarea, [contenteditable="true"]) { caret-shape: block; }
+:root.block-cursor-drawn :is(textarea, input[type="text"], input[type="search"], input:not([type]), [contenteditable="true"]) { caret-color: transparent; }
+.block-cursor { position: fixed; z-index: 2000; pointer-events: none; background: var(--accent); opacity: 0.65; animation: block-cursor-blink 1.06s steps(1) infinite; }
+.block-cursor[hidden] { display: none; }
+@keyframes block-cursor-blink { 50% { opacity: 0; } }
+
+/* Op de notitiekaart past het hele diagram binnen de voorbeeldhoogte. */
+.note-card-preview .mermaid-diagram { margin: 0; }
+.note-card-preview .mermaid-diagram svg { max-height: var(--note-h, 90px); }

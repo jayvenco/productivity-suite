@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 {%- from "_icons.html" import icon %}
-<html lang="nl" data-theme="{{ user.theme if user else 'dracula' }}" data-font="{{ user.font_family if user else 'system' }}" data-accent="{{ user.accent_color if user and user.accent_color else 'theme' }}" data-density="{{ user.density if user else 'comfortable' }}" data-line-spacing="{{ user.line_spacing if user and user.line_spacing else 'minimal' }}" data-background="{{ user.background if user else 'none' }}" style="--font-size-base: {{ user.font_size if user else 14 }}px; --background-opacity: {{ (user.background_opacity if user else 30) / 100 }}">
+<html lang="nl" data-theme="{{ user.theme if user else 'dracula' }}" data-font="{{ user.font_family if user else 'system' }}" data-accent="{{ user.accent_color if user and user.accent_color else 'theme' }}" data-density="{{ user.density if user else 'comfortable' }}" data-line-spacing="{{ user.line_spacing if user and user.line_spacing else 'minimal' }}" data-cursor="{{ user.cursor_style if user and user.cursor_style else 'default' }}" data-background="{{ user.background if user else 'none' }}" style="--font-size-base: {{ user.font_size if user else 14 }}px; --background-opacity: {{ (user.background_opacity if user else 30) / 100 }}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script src="{{ static_url('js/sidebar-early.js') }}"></script>
   <script src="{{ static_url('js/rich-editor.js') }}"></script>  {# vroeg: pagina-scripts kunnen de editor dan al gebruiken #}
   <script src="{{ static_url('js/ai-editor.js') }}"></script>
+  <script src="{{ static_url('js/mermaid-diagrams.js') }}"></script>
+  <script defer src="{{ static_url('js/block-cursor.js') }}"></script>
   <title>{% block title %}Productivity Suite{% endblock %}</title>
   <link rel="icon" type="image/png" href="{{ static_url('images/favicon.png') }}">
   <link rel="manifest" href="/manifest.webmanifest">

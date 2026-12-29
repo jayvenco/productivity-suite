@@ -197,6 +197,11 @@ Gebouwd:
   staan taken standaard automatisch onder elkaar per tag (onder de eerste tag, alfabetisch,
   dus een taak met meerdere tags staat maar één keer; taken zonder tag onderaan). "Groeperen
   op: Geen" geeft platte lijsten per kolom. Op smalle schermen staan de kolommen onder elkaar.
+- **Mermaid-diagrammen**: knop in de editor-werkbalk. Een venster met voorbeelden (stroomschema,
+  volgorde, planning, mindmap) en een live voorbeeld; klik op het blok of de tekening om aan te
+  passen. Notitiekaarten en het takenvoorbeeld tonen de tekening. De Mermaid-bibliotheek wordt
+  van jsDelivr geladen, alleen op pagina's met een diagram (internet nodig).
+- **Blokcursor** (Settings → Weergave → Cursor): knipperend blokje in plaats van een streepje.
 - **Herinneringen** (Kalender → ⏰ Herinneringen): titel, datum, tijd, toelichting en herhaling
   (dag, week, maand, jaar). Ze staan op de kalender, geven een **popup** in de app (Gezien, of
   uitstellen met 10 minuten of 1 uur) en sturen op verzoek een **mail**. De popup verschijnt

@@ -107,6 +107,7 @@
       <button type="button" data-cmd="tbl-col-del" title="Kolom verwijderen">− kolom</button>
       <button type="button" data-cmd="tbl-del" title="Tabel verwijderen">✕ tabel</button>
     </span>
+    <button type="button" data-cmd="diagram" title="Diagram (Mermaid)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="6" rx="1.5"/><rect x="2" y="15" width="8" height="6" rx="1.5"/><rect x="14" y="15" width="8" height="6" rx="1.5"/><path d="M12 9v3M6 15v-3h12v3"/></svg></button>
     <button type="button" data-cmd="insertImage" title="Afbeelding invoegen (of plak/sleep er een)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-9 9"/></svg></button>
     <button type="button" data-cmd="undo" title="Ongedaan maken">↶</button>
     <button type="button" data-cmd="redo" title="Opnieuw">↷</button>
@@ -132,7 +133,9 @@
     fileInput.accept = "image/*";
     fileInput.hidden = true;
 
-    wrap.append(toolbar, editor, fileInput);
+    const diagrams = document.createElement("div");
+    diagrams.className = "mermaid-preview";
+    wrap.append(toolbar, editor, diagrams, fileInput);
     textarea.parentNode.insertBefore(wrap, textarea);
     textarea.hidden = true;
     textarea.removeAttribute("required"); // een verborgen verplicht veld blokkeert het versturen
@@ -147,7 +150,7 @@
     }
     let savedRange = null;
 
-    const isEmpty = () => !editor.querySelector("img") && editor.textContent.trim() === "" && !editor.querySelector("li[data-checked]");
+    const isEmpty = () => !editor.querySelector("img, pre.mermaid") && editor.textContent.trim() === "" && !editor.querySelector("li[data-checked]");
 
     function refresh() {
       editor.classList.toggle("is-empty", isEmpty());
@@ -167,7 +170,48 @@
     function sync() {
       textarea.value = getHTML();
       refresh();
+      showDiagrams();
     }
+
+    // Voorbeeld van de diagrammen onder de editor; de bron zelf staat als blok in de tekst.
+    let shownDiagrams = "";
+    function showDiagrams() {
+      const blocks = Array.from(editor.querySelectorAll("pre.mermaid"));
+      blocks.forEach((pre) => { pre.contentEditable = "false"; pre.title = "Klik om het diagram te bewerken"; });
+      const key = JSON.stringify(blocks.map((pre) => pre.textContent));
+      if (key === shownDiagrams || !window.Diagrams) return;
+      shownDiagrams = key;
+      diagrams.replaceChildren(...blocks.map((pre) => {
+        const box = document.createElement("div");
+        box.addEventListener("click", () => editDiagram(pre));
+        window.Diagrams.draw(pre.textContent, box);
+        return box;
+      }));
+    }
+
+    function editDiagram(pre) {
+      const range = pre ? null : currentRange();
+      window.Diagrams?.edit(pre ? pre.textContent : "", (source) => {
+        if (pre) {
+          if (source === null) pre.remove();
+          else pre.textContent = source;
+        } else if (source) {
+          const block = document.createElement("pre");
+          block.className = "mermaid";
+          block.textContent = source;
+          let anchor = range?.startContainer;
+          while (anchor && anchor.parentNode !== editor) anchor = anchor.parentNode;
+          if (anchor) anchor.after(block); else editor.appendChild(block);
+        }
+        if (!editor.lastElementChild || editor.lastElementChild.tagName === "PRE") editor.insertAdjacentHTML("beforeend", "<p><br></p>");
+        sync();
+      });
+    }
+
+    editor.addEventListener("click", (event) => {
+      const pre = event.target.closest?.("pre.mermaid");
+      if (pre) editDiagram(pre);
+    });
 
     function currentRange() {
       const sel = window.getSelection();
@@ -311,6 +355,10 @@
       const cmd = button.dataset.cmd;
       if (cmd === "ai") {
         window.RichAI?.open(editor, button, sync); // vóór focus(): de selectie blijft zoals ze was
+        return;
+      }
+      if (cmd === "diagram") {
+        editDiagram(null);
         return;
       }
       editor.focus();

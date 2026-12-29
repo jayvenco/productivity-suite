@@ -24,6 +24,8 @@ ALLOWED_ATTRIBUTES = {
     "img": ["src", "alt"],
     "ul": ["class"],
     "li": ["data-checked"],
+    # Mermaid-diagrammen: <pre class="mermaid">, geen andere klassen.
+    "pre": lambda tag, name, value: name == "class" and value == "mermaid",
 }
 # Geplakte afbeeldingen worden als data-URI opgeslagen (img src="data:..."), dus
 # bleach moet naast http/https/mailto ook het "data"-schema toestaan.

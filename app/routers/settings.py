@@ -130,6 +130,7 @@ def set_appearance(
     line_spacing: str = Form("minimal"),
     background: str = Form("none"),
     background_opacity: int = Form(30),
+    cursor_style: str = Form("default"),
     redirect_to: str = Form("/account"),
     user: User = Depends(require_user),
     db: Session = Depends(get_db),
@@ -146,5 +147,7 @@ def set_appearance(
         user.background = background
     if MIN_BACKGROUND_OPACITY <= background_opacity <= MAX_BACKGROUND_OPACITY:
         user.background_opacity = background_opacity
+    if cursor_style in ("default", "block"):
+        user.cursor_style = cursor_style
     db.commit()
     return RedirectResponse(redirect_to, status_code=303)
