@@ -5070,3 +5070,32 @@ body:has(#notes-grid.view-list) .notes-size-controls { visibility: hidden; }
 /* Op de notitiekaart past het hele diagram binnen de voorbeeldhoogte. */
 .note-card-preview .mermaid-diagram { margin: 0; }
 .note-card-preview .mermaid-diagram svg { max-height: var(--note-h, 90px); }
+
+/* ---- Instellingen: elk onderdeel een eigen blok, om en om lichter ---- */
+
+.settings-section {
+  --section-bg: var(--bg);
+  background: var(--section-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 10px;
+}
+
+.settings-section:nth-of-type(even) {
+  --section-bg: color-mix(in srgb, #ffffff 7%, var(--bg));
+}
+
+/* Lichter dan wit bestaat niet: lichte thema's wisselen met een zachte grijstint */
+:root[data-theme="light"] .settings-section:nth-of-type(even),
+:root[data-theme="macos-light"] .settings-section:nth-of-type(even),
+:root[data-theme="white"] .settings-section:nth-of-type(even) {
+  --section-bg: color-mix(in srgb, #000000 5%, var(--bg));
+}
+
+:root[data-background]:not([data-background="none"]) .settings-section {
+  background: color-mix(in srgb, var(--section-bg) 80%, transparent);
+}
+
+.settings-section > h2:first-child { margin-top: 0; }
+.settings-section > :last-child { margin-bottom: 0; }

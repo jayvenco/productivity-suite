@@ -10,7 +10,8 @@
 </div>
 {% endif %}
 
-<h2 style="margin-top:0">Inloggegevens</h2>
+<section class="settings-section">
+<h2>Inloggegevens</h2>
 <form method="post" action="/account" style="max-width:360px">
   <div class="field">
     <label for="current_password">Huidig wachtwoord</label>
@@ -30,8 +31,10 @@
   </div>
   <button type="submit" class="btn">Opslaan</button>
 </form>
+</section>
 
-<h2 style="margin-top:28px">Weergave</h2>
+<section class="settings-section">
+<h2>Weergave</h2>
 <div class="field">
   <label>Thema</label>
   <div class="theme-switcher" style="padding-left:0">
@@ -127,8 +130,10 @@
   </form>
   {% endif %}
 </div>
+</section>
 
-<h2 style="margin-top:28px">Navigatie</h2>
+<section class="settings-section">
+<h2>Navigatie</h2>
 <p style="color:var(--text-muted);font-size:12px;max-width:480px">
   Kies welke onderdelen in het navigatiemenu staan. Een verborgen onderdeel blijft gewoon
   bereikbaar via zijn adres (bv. <code>/stats</code>); er verdwijnt geen data.
@@ -145,8 +150,10 @@
   </div>
   <button type="submit" class="btn" style="margin-top:10px">Opslaan</button>
 </form>
+</section>
 
-<h2 style="margin-top:28px">API-token</h2>
+<section class="settings-section">
+<h2>API-token</h2>
 <p style="color:var(--text-muted);font-size:12px;max-width:480px">
   Met een API-token kan een extern script/agent taken, kanban-kaarten, notities en
   code-snippets aanmaken via <code>/api/v1/...</code>, zonder in te loggen. Stuur het token
@@ -170,8 +177,10 @@
   <button type="submit" class="btn btn-danger">Intrekken</button>
 </form>
 {% endif %}
+</section>
 
-<h2 style="margin-top:28px">OpenAI API-sleutel</h2>
+<section class="settings-section">
+<h2>OpenAI API-sleutel</h2>
 <p style="color:var(--text-muted);font-size:12px;max-width:480px">
   Nodig voor de interpretatie van voice-commando's (spraak → taak/notitie/kanban-kaart).
   De sleutel wordt alleen gebruikt om zelf calls naar de OpenAI API te doen en nooit
@@ -196,8 +205,10 @@
   <button type="submit" class="btn btn-danger">Sleutel wissen</button>
 </form>
 {% endif %}
+</section>
 
-<h2 style="margin-top:28px">Whisper / Speaches (voice-notities)</h2>
+<section class="settings-section">
+<h2>Whisper / Speaches (voice-notities)</h2>
 <p style="color:var(--text-muted);font-size:12px;max-width:480px">
   Adres en modelnaam van je zelf-gehoste Speaches-container (voorheen faster-whisper-server)
   voor het transcriberen van voice-notities. Leeg laten valt terug op de
@@ -225,8 +236,10 @@
   <button type="submit" class="btn btn-danger">Instellingen wissen</button>
 </form>
 {% endif %}
+</section>
 
-<h2 style="margin-top:28px" id="reminder-mail">Herinneringsmail (Gmail)</h2>
+<section class="settings-section">
+<h2 id="reminder-mail">Herinneringsmail (Gmail)</h2>
 <p style="color:var(--text-muted);font-size:12px;max-width:480px">
   Gmail weigert je gewone wachtwoord. Maak een <b>app-wachtwoord</b> aan op
   <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener">myaccount.google.com/apppasswords</a>
@@ -264,8 +277,10 @@
     out.textContent = response.ok ? "Testmail verstuurd." : data.detail || "Versturen mislukt.";
   });
 </script>
+</section>
 
-<h2 style="margin-top:28px" id="backup">Backup</h2>
+<section class="settings-section">
+<h2 id="backup">Backup</h2>
 <p style="color:var(--text-muted);font-size:12px;max-width:480px">
   Exporteert/importeert de hele database (taken, kanban, notities, snippets, kalender,
   mindmap, instellingen) in één bestand.
@@ -313,8 +328,10 @@
 {% else %}
 <p style="color:var(--text-muted);font-size:12px">Nog geen maandelijkse back-ups.</p>
 {% endif %}
+</section>
 
-<h2 style="margin-top:28px" id="snippets-git">Snippets naar git</h2>
+<section class="settings-section">
+<h2 id="snippets-git">Snippets naar git</h2>
 <p style="color:var(--text-muted);font-size:12px;max-width:520px">
   Pusht alle snippets als echte bestanden in één map <code>snippets/</code> naar een
   <b>privé</b> git-repo. De instellingen hieronder worden in je data-volume bewaard en overleven
@@ -349,6 +366,7 @@
 <p style="font-size:12px;color:var(--text-muted)">Laatste poging ({{ git_status.at.replace('T', ' ') }}): {{ 'gelukt' if git_status.ok else 'mislukt' }} — {{ git_status.message }}</p>
 {% endif %}
 {% endif %}
+</section>
 
 <script src="{{ static_url('js/account.js') }}"></script>
 {% endblock %}

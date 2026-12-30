@@ -150,6 +150,8 @@ Gebouwd:
   externe API) met een **sterkte-schuifje** (10–70%) — de sidebar en het hoofdvlak worden dan
   semi-transparant zodat de foto erdoorheen schijnt, terwijl kaarten/tabellen zelf gewoon
   ondoorzichtig en leesbaar blijven
+- **Instellingen (Account)** staan per onderdeel in een eigen blok; de blokken wisselen om en om
+  tussen de achtergrondkleur van het thema en een iets lichtere tint (lichte thema's: zacht grijs)
 - Kanban-**swimlanes zijn in-/uitklapbaar**: klik op de swimlane-titel om de rij te verbergen.
   Status wordt per bord onthouden in `localStorage` (client-side, geen serverstate nodig voor
   een enkele gebruiker)
