@@ -2650,6 +2650,7 @@ body:has(#task-ticker[hidden]) .pomodoro-float { bottom: 20px; }
 :root[data-background="nature"] .app-background { background-image: url("/static/images/backgrounds/nature.jpg"); }
 :root[data-background="mountains"] .app-background { background-image: url("/static/images/backgrounds/mountains.jpg"); }
 :root[data-background="space"] .app-background { background-image: url("/static/images/backgrounds/space.jpg"); }
+:root[data-background="custom"] .app-background { background-image: var(--custom-background); }
 
 :root[data-background]:not([data-background="none"]) body {
   background: transparent;

@@ -1,12 +1,13 @@
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, Form, Request
-from fastapi.responses import RedirectResponse
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
+from fastapi.responses import FileResponse, RedirectResponse
 from sqlalchemy.orm import Session
 
 from app.auth.dependencies import require_user
 from app.database import get_db
 from app.models.user import User
+from app.services import backgrounds
 from app.services.navigation import NAV_MODULE_KEYS, NAV_MODULES
 
 router = APIRouter(prefix="/settings", tags=["settings"])
@@ -143,7 +144,7 @@ def set_appearance(
         user.density = density
     if line_spacing in {spacing_id for spacing_id, _ in AVAILABLE_LINE_SPACINGS}:
         user.line_spacing = line_spacing
-    if background in AVAILABLE_BACKGROUND_IDS:
+    if background in AVAILABLE_BACKGROUND_IDS or (background == "custom" and backgrounds.find(user.id)):
         user.background = background
     if MIN_BACKGROUND_OPACITY <= background_opacity <= MAX_BACKGROUND_OPACITY:
         user.background_opacity = background_opacity
@@ -151,3 +152,35 @@ def set_appearance(
         user.cursor_style = cursor_style
     db.commit()
     return RedirectResponse(redirect_to, status_code=303)
+
+
+@router.post("/background/upload")
+def upload_background(
+    image: UploadFile = File(...),
+    user: User = Depends(require_user),
+    db: Session = Depends(get_db),
+):
+    try:
+        backgrounds.save(user.id, image.file.read(backgrounds.MAX_BYTES + 1))
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    user.background = "custom"
+    db.commit()
+    return RedirectResponse("/account#eigen-achtergrond", status_code=303)
+
+
+@router.get("/background/image")
+def background_image(user: User = Depends(require_user)):
+    path = backgrounds.find(user.id)
+    if path is None:
+        raise HTTPException(status_code=404, detail="Geen eigen achtergrond")
+    return FileResponse(path, headers={"X-Content-Type-Options": "nosniff"})
+
+
+@router.post("/background/remove")
+def remove_background(user: User = Depends(require_user), db: Session = Depends(get_db)):
+    backgrounds.delete(user.id)
+    if user.background == "custom":
+        user.background = "none"
+        db.commit()
+    return RedirectResponse("/account#eigen-achtergrond", status_code=303)

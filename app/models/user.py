@@ -50,6 +50,12 @@ class User(Base):
     hidden_modules: Mapped[str] = mapped_column(String(200), default="stats")
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
 
+    @property
+    def custom_background_url(self) -> str | None:
+        from app.services.backgrounds import url
+
+        return url(self.id)
+
     def module_visible(self, key: str) -> bool:
         from app.services.navigation import parse_hidden
 

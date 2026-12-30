@@ -197,6 +197,9 @@ Gebouwd:
   staan taken standaard automatisch onder elkaar per tag (onder de eerste tag, alfabetisch,
   dus een taak met meerdere tags staat maar één keer; taken zonder tag onderaan). "Groeperen
   op: Geen" geeft platte lijsten per kolom. Op smalle schermen staan de kolommen onder elkaar.
+- **Eigen achtergrond** (Settings → Weergave): upload een JPG, PNG, WebP of GIF (max. 10 MB); de
+  sterkte regel je met het schuifje. De afbeelding staat in `data/backgrounds/` en zit niet in de
+  database-back-ups.
 - **Mermaid-diagrammen**: knop in de editor-werkbalk. Een venster met voorbeelden (stroomschema,
   volgorde, planning, mindmap) en een live voorbeeld; klik op het blok of de tekening om aan te
   passen. Notitiekaarten en het takenvoorbeeld tonen de tekening. De Mermaid-bibliotheek wordt
